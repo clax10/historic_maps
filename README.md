@@ -1,0 +1,35 @@
+# historic_maps
+
+Deep-zoom viewers of historical city maps, published with GitHub Pages at
+https://clax10.github.io/historic_maps/.
+
+## Layout
+- `index.html`: the list of cities.
+- `<city>/`: one viewer per city, for example `mexico-city/`:
+  - `index.html`: the viewer. Its `MAPS` list holds each map's title, notes, numbered details (`s`: image fractions
+    `[x, y, w, h, title, text]`) and source; `COV` and `YR` drive the locator (area shown, as
+    `[latS, latN, lonW, lonE]`, or a point).
+  - `openseadragon.min.js`: a local copy of OpenSeadragon 5.0.1.
+  - `z/<id>.dzi` and `z/<id>_files/`: Deep Zoom tiles (2046 px JPEG tiles, 1 px overlap); `z/t_<id>.jpg`: the
+    377 × 300 thumbnail in the date strip. Map ids are `m` plus the year the map shows (`m1628`).
+- `tools/dzi.py`: cuts a scan into Deep Zoom tiles.
+- `.nojekyll`: serve files as they are (no Jekyll build).
+
+## Adding a map
+1. Get the largest scan available (Library of Congress IIIF, David Rumsey via the Internet Archive, Wikimedia Commons).
+2. Tile it: `python3 tools/dzi.py scan.jpg mexico-city/z m1890 [max side, default 12000]`. A cap of 9,000–12,000 px
+   keeps the detail and holds a map to about 15–20 MB. The script also writes `m1890_preview.jpg` (1,400 px, ignored by
+   git) for placing the details.
+3. Make the thumbnail `z/t_m1890.jpg` (377 × 300, centre crop) and add the map's entry to `MAPS`, `COV` and `YR`.
+
+## Adding a city
+Copy `mexico-city/` to a new folder, empty `z/`, replace the `MAPS`, `COV`, `YR`, lakes and places data (the
+locator's projection is centred on `LAT0`/`LON0`), and add a card to the root `index.html`.
+
+## Size
+GitHub Pages sites can be up to 1 GB, and each file under 100 MB. Mexico City is about 170 MB.
+
+## Licences
+David Rumsey Map Collection images are CC BY-NC-SA 3.0 (non-commercial use). The Uppsala map and folding-screen
+photographs are CC BY-SA 4.0. Library of Congress, NASA and Landsat images are public domain. Each viewer credits
+its maps.

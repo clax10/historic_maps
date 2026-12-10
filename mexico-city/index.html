@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mexico City in sixteen maps</title>
+<meta name="description" content="Sixteen historical maps of Mexico City, from the Aztec founding to a 2016 photograph from orbit. Zoom into full-resolution scans and follow marked details to see how the city grew and its lake disappeared.">
+<link rel="canonical" href="https://clax10.github.io/historic_maps/mexico-city/">
+<meta property="og:title" content="Mexico City in sixteen maps">
+<meta property="og:description" content="Sixteen historical maps of Mexico City, from the Aztec founding to a 2016 photograph from orbit. Zoom into full-resolution scans and follow marked details to see how the city grew and its lake disappeared.">
+<meta property="og:url" content="https://clax10.github.io/historic_maps/mexico-city/">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%23b8134f%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23b8134f%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an archive reading room: quiet, exact, the maps do the talking
+   IDEA: a light table: each scan laid flat on a dark surface, a drawer index of dates above it
+   PICTURE: the map itself, full resolution, filling the viewer; numbered markers lead the eye
+   COLOUR and TYPE: slate ground so old paper glows, cochineal accent for markers; Alegreya + Alegreya Sans
+   LAYOUT: title; date strip; viewer with notes beside it (below on phones); sources */
+:root{color-scheme:light dark;--bg:light-dark(#eef0ec,#111516);--panel:light-dark(#fff,#1a2022);--ink:light-dark(#1a1f1f,#ebece6);--mute:light-dark(#596260,#a2aaa6);
+--line:light-dark(#d6dbd6,#2b3436);--table:light-dark(#d9ddd8,#0b0e0f);--acc:light-dark(#b8134f,#ff5d8f);--accbg:light-dark(#fbe7ee,#3a1724)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:800}
+.lede{color:var(--mute);margin:.5em 0 0;max-width:70ch;font-size:17px}
+header.band{padding-bottom:10px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin:0;list-style:none}
+.strip li{flex:none;scroll-snap-align:start}
+.strip button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:150px;cursor:pointer;border-radius:10px;padding:6px;background:var(--panel);border:1px solid var(--line)}
+.strip button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.strip button[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.strip img{width:100%;height:84px;object-fit:cover;border-radius:6px;background:var(--table);display:block}
+.strip b{font-family:Alegreya,Georgia,serif;font-size:19px;margin-top:5px;line-height:1.1}
+.strip span{font-size:13px;color:var(--mute);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.viewer{position:relative;background:var(--table);border-radius:14px;overflow:hidden;height:min(80vh,820px);min-height:400px;border:1px solid var(--line)}
+#osd{position:absolute;inset:0}
+.tools{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.tools button,.navb{font:inherit;font-size:18px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.navs{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:5;align-items:center}
+.navs label{display:flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:44px;font-size:15px;cursor:pointer}
+.navs input{width:18px;height:18px;accent-color:var(--acc)}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--mute);font-size:15px;z-index:4;pointer-events:none}
+.hs{border:2px solid var(--acc);border-radius:6px;cursor:pointer;transition:box-shadow .2s}
+.hs.on{border-width:3px;box-shadow:0 0 0 3px rgba(255,255,255,.75),0 0 0 9999px rgba(0,0,0,.18)}
+.hs i{position:absolute;left:-2px;top:-2px;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/26px "Alegreya Sans",sans-serif;text-align:center;font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.hide-hs .hs{display:none}
+.bar{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:12px;padding:6px;max-width:760px;margin:0 auto}
+.bar button{font:inherit;font-size:22px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#btxt{font-size:15px;line-height:1.35;max-height:4.1em;overflow:auto}
+#btxt b{display:block;font-size:15px}
+#btxt span{color:var(--mute)}
+.viewer.max{position:fixed;inset:0;z-index:50;border-radius:0;height:100vh;height:100dvh;max-height:none;border:0}
+body.lock{overflow:hidden}
+.loc{margin:0}
+.loc svg{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:1;border-radius:10px;border:1px solid var(--line)}
+.loc figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.loc text{paint-order:stroke;stroke:var(--panel);stroke-width:.5px;stroke-linejoin:round}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:min(80vh,820px);overflow:auto}
+.dates{color:var(--acc);font-weight:700;font-size:15px}
+aside h2{font-size:clamp(26px,2.4vw,32px)}
+.maker{color:var(--mute);font-size:15px;margin:-4px 0 0}
+aside p{margin:0}
+.orient{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+.spots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.spots button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;width:100%;padding:9px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.spots button:hover{background:var(--accbg)}
+.spots button:focus-visible{outline:3px solid var(--acc)}
+.spots button.on{background:var(--accbg);border-color:var(--acc)}
+.spots i{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/26px "Alegreya Sans",sans-serif;text-align:center;font-style:normal}
+.spots b{display:block;font-size:16px}
+.spots span{display:block;font-size:15px;color:var(--mute);line-height:1.4}
+h3.sm{font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mute);margin-top:4px}
+.src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.src a{color:var(--ink)}
+.notes{columns:2 320px;column-gap:40px;color:var(--mute);font-size:15px}
+.notes p{margin:0 0 12px;break-inside:avoid}
+.notes a{color:var(--ink)}
+.viewer:fullscreen{border-radius:0;height:100vh}
+@media(max-width:1000px){.stage{grid-template-columns:minmax(0,1fr)}aside{max-height:none}aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);column-gap:18px}aside>*{grid-column:1}aside .loc{grid-column:2;grid-row:1/span 5}}
+@media(max-width:640px){aside{display:flex}}
+@media(max-width:600px){.viewer{height:64vh;min-height:340px}.strip button{width:120px}.strip img{height:70px}.viewer{height:70svh}.tools #zin,.tools #zout{display:none}.tools button{width:40px;height:40px}#btxt{font-size:14px}.loc svg{max-width:none}}
+@media(prefers-reduced-motion:reduce){.hs{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Mexico City in sixteen maps</h1>
+<p class="lede">From the founding of Tenochtitlan on its island to the megacity seen from orbit. Pick a map, zoom into the full-resolution scan, and use the numbered markers to jump to the details that show how the city, and its lake, changed.</p>
+</div></header>
+
+<main class="band" style="padding-top:6px"><div class="wrap">
+<ol class="strip" id="strip" aria-label="Maps by date"></ol>
+<div class="stage">
+ <div class="viewer" id="viewer">
+  <div id="osd" role="img" aria-label="Zoomable historical map"></div>
+  <div class="load" id="load">Loading map…</div>
+  <div class="tools">
+   <button id="zin" aria-label="Zoom in" title="Zoom in">+</button>
+   <button id="zout" aria-label="Zoom out" title="Zoom out">−</button>
+   <button id="home" aria-label="Show whole map" title="Whole map">⤢</button>
+   <button id="fs" aria-label="Enlarge viewer" title="Enlarge">⛶</button>
+   <button id="hsbtn" aria-label="Hide markers" aria-pressed="true" title="Markers">◎</button>
+  </div>
+  <div class="bar"><button id="sprev" aria-label="Previous detail">‹</button><div id="btxt" aria-live="polite"></div><button id="snext" aria-label="Next detail">›</button></div>
+ </div>
+ <aside id="info" aria-live="polite">
+  <div><div class="dates" id="dates"></div><h2 id="title"></h2></div>
+  <p class="maker" id="maker"></p>
+  <p id="desc"></p>
+  <p class="orient" id="orient"></p>
+  <figure class="loc"><svg id="loc" viewBox="-20 -28 50 50" role="img" aria-label="Where this map sits in the Valley of Mexico"></svg><figcaption id="loccap"></figcaption></figure>
+  <h3 class="sm">Look closer</h3>
+  <ol class="spots" id="spots"></ol>
+  <p class="src" id="src"></p>
+ </aside>
+</div>
+<p style="font-size:14px;color:var(--mute);margin:10px 0 0">Drag to pan; scroll, pinch or double-tap to zoom. Use ‹ › in the bar under the map to step through the details, and ⛶ to enlarge the viewer.</p>
+</div></main>
+
+<section class="band"><div class="wrap">
+<h2 style="font-size:clamp(24px,2.6vw,32px);margin-bottom:12px">About these maps</h2>
+<div class="notes">
+<p>The scans come from the Library of Congress, the David Rumsey Map Collection (via the Internet Archive) and Wikimedia Commons; the 1986 image is built from raw Landsat 5 data. The Library of Congress and David Rumsey scans are shown at or near full resolution; the Commons images are 3,840-pixel copies, and the Codex Mendoza page is a smaller book scan.</p>
+<p>Old maps don’t share an orientation. The Uppsala map puts west at the top; the 1778 parish plan puts east at the top; the bird’s-eye views look across the city toward the horizon. Each map’s notes say which way it faces.</p>
+<p>The 1628 view is shown in a 1907 Florentine colour lithograph of Gómez de Trasmonte’s drawing. The Uppsala map image is a photograph by Macabeo33 and the folding screen a photograph by José Luiz (both CC BY-SA 4.0). David Rumsey Map Collection images are shared under CC BY-NC-SA 3.0. The rest are public domain.</p>
+</div>
+</div></section>
+
+<script src="openseadragon.min.js"></script>
+<script>
+{
+const MAPS=[
+{id:'m1541',y:'1325',made:'Painted c. 1541',t:'The founding of Tenochtitlan',mk:'Codex Mendoza, folio 2r · Mexica painters for the Spanish viceroy',
+ d:'The Mexica story of their city’s founding. The island is a square split into four quarters by blue channels of water. At its centre an eagle lands on a nopal cactus growing from a stone, the sign that ended the long migration. Ten founding leaders sit around it, each named by a small glyph.',
+ o:'A diagram, not a survey: there is no compass orientation.',
+ s:[[.37,.26,.21,.25,'Eagle on the cactus','The emblem that is still on Mexico’s flag. The stone beneath it carries the city’s name.'],
+    [.29,.34,.09,.11,'Tenoch','The leader the city is named after, with his glyph (a stone cactus) beside him.'],
+    [.55,.34,.10,.07,'Skull rack','A tzompantli: a wooden rack for the skulls of sacrificed captives.'],
+    [.39,.46,.15,.07,'“Tenochtitlan”','A shield and arrows, the sign of war, above the Spanish gloss naming the city.'],
+    [.13,.67,.76,.22,'First conquests','Warriors defeat Colhuacan and Tenayuca; a burning temple means a town has fallen.'],
+    [.03,.0,.94,.10,'Years in the border','The blue border counts 51 years, from the founding in 2 House (1325). André Thevet, French royal cosmographer and a later owner, signed the top.']],
+ src:'Bodleian Library, Oxford (MS. Arch. Selden. A. 1). Image via <a href="https://commons.wikimedia.org/wiki/File:Codex_Mendoza_folio_2r_book_scan.jpg">Wikimedia Commons</a>, public domain.'},
+{id:'m1524',y:'1519',made:'Printed 1524',t:'The Nuremberg map',mk:'Woodcut published with Cortés’s letters, Nuremberg',
+ d:'The first image of Tenochtitlan printed in Europe, issued with the Latin edition of Cortés’s second letter to Charles V and probably based on a sketch by one of his men. It shows the island city as the Spanish saw it in 1519: a ring of houses in the lake, a walled sacred precinct at the centre, and causeways running out to the shore towns.',
+ o:'Drawn with south at the top: on the small Gulf map, Yucatán is at the top and Florida at the left.',
+ s:[[.635,.39,.13,.20,'The sacred precinct','“Templum ubi sacrificant”: the Templo Mayor, drawn in a European style the artist never saw.'],
+    [.69,.50,.06,.07,'Skulls of the sacrificed','“Capita sacrificatorum”: the skull rack inside the precinct.'],
+    [.64,.56,.09,.08,'Moctezuma’s zoo','“Domus animalium”: the ruler’s house of animals, with caged creatures below the precinct.'],
+    [.51,.18,.09,.15,'Pleasure houses','“Domus ad voluptatem D. Muteczume”: Moctezuma’s retreats out on the water.'],
+    [.37,.43,.25,.10,'Causeways','Straight raised roads across the lake connect the island to the mainland.'],
+    [.56,.79,.40,.12,'The dike','A line of stakes labelled “Aggeres…”: the dikes that held back the lake’s brackish water and waves.'],
+    [.03,.25,.33,.55,'The Gulf of Mexico','A tiny chart of the coast Cortés had just explored, naming Cuba, Yucatán and Florida.']],
+ src:'Image via <a href="https://commons.wikimedia.org/wiki/File:Map_of_Tenochtitlan_and_Gulf_of_Mexico,_1524.jpg">Wikimedia Commons</a>, public domain (3,840 px copy).'},
+{id:'m1550',y:'c. 1550',made:'Painted c. 1550',t:'The Uppsala map',mk:'Probably by indigenous artists of the Colegio de Santa Cruz de Tlatelolco',
+ d:'Thirty years after the conquest, a Spanish grid has replaced Tenochtitlan’s centre but the city is still an island in the lake. Around it the whole valley is alive: people carrying loads, hunting, fishing from canoes, working the fields. It is one of the earliest surviving maps of the colonial city, now in Uppsala University Library, Sweden.',
+ o:'West is at the top; the lake lies to the east, at the bottom.',
+ s:[[.545,.36,.05,.095,'Plaza Mayor','The main square with the first cathedral, on the site of the Aztec sacred precinct.'],
+    [.325,.21,.055,.07,'Chapultepec','The hill of the springs, with a chapel on top; the water channel to the city starts here.'],
+    [.30,.64,.36,.18,'Life on the lake','Canoes, fishermen and boats under sail still crowd Lake Texcoco.'],
+    [.25,.04,.50,.17,'Roads full of people','Tiny figures travel, carry goods and hunt along the paths of the valley.'],
+    [.44,.90,.06,.06,'The Habsburg eagle','The double-headed eagle of Charles V marks the map as an imperial work.']],
+ src:'Uppsala University Library. Photograph by Macabeo33 via <a href="https://commons.wikimedia.org/wiki/File:Mapa_de_Uppsala.jpg">Wikimedia Commons</a>, CC BY-SA 4.0 (3,840 px copy).'},
+{id:'m1628',y:'1628',made:'Drawn 1628, printed 1907',t:'The city before the great flood',mk:'Juan Gómez de Trasmonte · colour lithograph by A. Ruffoni, Florence, 1907',
+ d:'A bird’s-eye view drawn one year before the 1629 flood that left parts of the city underwater for about five years. The neat Spanish grid of churches and convents is still threaded with canals, and Lake Texcoco comes right up to its eastern edge.',
+ o:'Looking east across the city to the lake, with the volcanoes on the horizon.',
+ s:[[.33,.52,.11,.07,'Plaza Mayor','Letters A and B mark the viceroy’s palace and the cathedral.'],
+    [.36,.62,.06,.04,'The Alameda','G: the formal tree-lined park on the city’s western edge.'],
+    [.45,.52,.18,.10,'Canals in the streets','Water channels still run through the city, used by canoes bringing in food.'],
+    [.38,.76,.56,.13,'The aqueduct','Arches carry water across the plain from the springs at Chapultepec.'],
+    [.84,.81,.11,.10,'Chapultepec','The hill and its springs at the corner of the view.'],
+    [.20,.32,.50,.15,'Lake and volcanoes','The Peñón island in Lake Texcoco, and the snow-capped volcanoes beyond.'],
+    [.13,.68,.13,.14,'Key','The legend lists palace, cathedral, town hall, archbishop’s house, university and Alameda.']],
+ src:'David Rumsey Map Collection, via the <a href="https://archive.org/details/dr_forma-y-levantado-de-la-ciudad-de-mexico-por-la-correspondencia-de-los-nume-13213000">Internet Archive</a>, CC BY-NC-SA 3.0.'},
+{id:'m1690',y:'c. 1690',made:'Painted late 1600s',t:'A folding-screen city',mk:'Biombo (folding screen), unknown painter · Museo Franz Mayer, Mexico City',
+ d:'Wealthy households in New Spain displayed painted folding screens, and this one shows the whole city as a bird’s-eye view: a dense grid of flat-roofed houses and church domes, rebuilt in stone after the great flood of 1629–34. Water is now at the edges, not in the streets.',
+ o:'Looking roughly east, with the Alameda in the foreground and the main square beyond it.',
+ s:[[.53,.24,.10,.15,'Plaza Mayor','The cathedral (still being finished), the viceroy’s palace and a fountain in the open square.'],
+    [.465,.55,.08,.25,'The Alameda','The tree-filled park on the western edge, laid out in the 1590s.'],
+    [.145,.17,.08,.42,'Causeway and shrine','A causeway crosses water toward a twin-towered church, probably the road north to Guadalupe.'],
+    [.148,.685,.072,.195,'The key','A numbered list of the city’s churches and landmarks, headed “La muy Noble y Leal Ciudad de México”.'],
+    [.85,.30,.08,.30,'The lake','Open water and an island hill on the far side of the city.'],
+    [.46,.79,.47,.11,'Arcades','An arched wall along the foreground, probably the aqueduct that brought water into the city.']],
+ src:'Photograph by José Luiz via <a href="https://commons.wikimedia.org/wiki/File:Map_of_Ciudad_de_Mexico_(s%C3%A9c._XVII)_-_Folding_screens_-_Museo_Franz_Mayer_-_Mexico_2024.jpg">Wikimedia Commons</a>, CC BY-SA 4.0 (3,840 px copy).'},
+{id:'m1778',y:'1778',made:'Drawn and engraved 1778',t:'The city in parishes',mk:'Ildefonso de Iniesta Bejarano, city surveyor · published by Manuel de Villavicencio',
+ d:'A hand-coloured plan made after the archbishop redrew the parish boundaries in 1772. Each colour wash is a parish, lettered A to N. The tight grid of the Spanish centre gives way to looser barrios, open fields and canals at the edges, and a long key numbers 159 churches, convents, hospitals, colleges and canals.',
+ o:'East is at the top (“Oriente”); north is on the left.',
+ s:[[.46,.33,.09,.10,'A: the cathedral parish','The Plaza Mayor and the cathedral at the centre of the grid.'],
+    [.02,.05,.105,.50,'The parishes','The 1772 decree and the list of parishes, A for the cathedral’s Sagrario to N.'],
+    [.77,.06,.225,.85,'Key to 159 places','Churches, convents, hospitals, colleges, and the canals (acequias) that still crossed the city.'],
+    [.40,.59,.085,.18,'The Alameda','The park with its star-shaped paths, at the western edge.'],
+    [.21,.53,.19,.37,'Inset view','A small drawing of the cathedral and the square.'],
+    [.11,.06,.075,.10,'Eagle on the cactus','The Aztec founding emblem, now the city’s coat of arms, beside the name “México Tenuxtitlan”.']],
+ src:'<a href="https://www.loc.gov/item/2018593089/">Library of Congress</a>, Geography and Map Division, public domain.'},
+{id:'m1793',y:'1793',made:'Surveyed 1793, engraved 1811',t:'The first accurate survey',mk:'Diego García Conde · engraved in miniature by Edward Mogg, London, 1811',
+ d:'Made for Viceroy Revillagigedo’s reforms, this was the first precise survey of the city and the base for maps for decades. The city is split into eight numbered quarters (cuarteles), and the index lists each one’s plazas, pulque bars, parishes, convents and hospitals. New promenades and the royal tobacco factory push out to the south-west.',
+ o:'North is at the top.',
+ s:[[.595,.55,.06,.08,'Cathedral and Plaza','The cathedral and the Plaza de Palacio, recently cleared of market stalls.'],
+    [.335,.55,.10,.065,'The Alameda','The park with its star-shaped paths, west of the centre.'],
+    [.285,.75,.065,.065,'Tobacco factory','The Real Fábrica de puros y cigarros, built from 1793; the building is now La Ciudadela.'],
+    [.235,.60,.05,.25,'Paseo Nuevo','A tree-lined promenade with round plazas, the Paseo de Bucareli, opened in the 1770s.'],
+    [.09,.85,.18,.09,'Road to Chapultepec','The causeway south-west toward Chapultepec, along the aqueduct line.'],
+    [.89,.52,.07,.05,'San Lázaro sluice','Where the San Lázaro canal leaves the city for the lake.'],
+    [.725,.035,.24,.33,'Index by quarter','For each of the eight quarters: plazas and pulque bars, parishes, convents and hospitals.'],
+    [.06,.04,.22,.28,'Title','“Levantado por el Teniente Coronel Don Diego García Conde, en el año de 1793.”']],
+ src:'David Rumsey Map Collection, via the <a href="https://archive.org/details/dr_plan-general-de-la-ciudad-de-mexico--levantado-por-el-teniente-coronel-don-11419000">Internet Archive</a>, CC BY-NC-SA 3.0.'},
+{id:'m1847',y:'1847',made:'Surveyed 1847, printed 1848',t:'The US Army at the gates',mk:'Survey by Turnbull, McClellan and Hardcastle, US Army Topographical Engineers',
+ d:'Drawn after General Scott’s army took the city in September 1847. It is a military survey, but it also shows the valley clearly: the compact city at the top, marshy flats (shaded) where the lake used to be, Lake Xochimilco still full, and the Pedregal lava field to the south.',
+ o:'North is at the top.',
+ s:[[.37,.01,.15,.19,'The city','Still compact, ringed by garitas (customs gates) that became battle sites.'],
+    [.22,.22,.065,.07,'Chapultepec','The castle on its hill, stormed on 13 September.'],
+    [.43,.56,.075,.07,'Churubusco','The fortified convent where Mexican troops made a stand on 20 August.'],
+    [.27,.70,.25,.20,'The Pedregal','A field of lava, then nearly impassable; the US Army went around it.'],
+    [.14,.71,.10,.17,'Contreras','The battle on the edge of the lava field, 19–20 August.'],
+    [.55,.61,.07,.18,'Lake Xochimilco','Still open water in the south of the valley.'],
+    [.855,.335,.055,.075,'El Peñón','A fortified hill on the eastern road, once an island in the lake.'],
+    [.67,.64,.32,.35,'The valley','An inset showing the lakes of Texcoco, Xochimilco and Chalco.'],
+    [.02,.05,.15,.30,'Troops and losses','Tables of men, killed and wounded at each battle.']],
+ src:'<a href="https://www.loc.gov/item/2018593090/">Library of Congress</a>, Geography and Map Division (Millard Fillmore’s copy), public domain.'},
+{id:'m1856',y:'c. 1856',made:'Lithograph, 1850s–60s',t:'From a balloon',mk:'Casimiro Castro, from the album México y sus alrededores',
+ d:'Castro drew the city as if from a balloon. The grid of domes and towers is still compact; beyond it the lake, much smaller than in 1628, still shines, with dry flats and long tree-lined causeways across what was once water.',
+ o:'Looking east, toward Popocatépetl and Iztaccíhuatl.',
+ s:[[.44,.02,.20,.08,'The volcanoes','Popocatépetl and Iztaccíhuatl on the horizon.'],
+    [.07,.09,.12,.07,'Lake Texcoco','The shrinking lake, with the Peñón hill as an island.'],
+    [.17,.12,.16,.25,'Causeways to Guadalupe','Two tree-lined roads meet at the shrine of the Virgin of Guadalupe.'],
+    [.49,.61,.13,.14,'The Alameda','The park in the foreground, on the city’s western side.'],
+    [.74,.82,.06,.06,'Bullring','A round plaza de toros at the city’s edge.'],
+    [.30,.32,.40,.25,'The old centre','A dense grid punctuated by dozens of church domes.']],
+ src:'Image via <a href="https://commons.wikimedia.org/wiki/File:La_Ciudad_de_M%C3%A9xico,_tomada_en_globo_por_el_Noroeste_%3D_La_ville_du_Mexico,_prise_en_ballon_%3D_The_City_of_Mexico,_taken_from_a_balloon_(cropped).tif">Wikimedia Commons</a>, public domain (3,840 px copy).'},
+{id:'m1865',y:'1865',made:'Printed 1865',t:'After the convents',mk:'Plano general de la Ciudad de México · Decaen and Debray lithographers',
+ d:'Printed during Maximilian’s empire. The 1859 Reform laws had nationalised church property, and the key marks with an asterisk the convents suppressed in 1861–63. Some were torn down and streets were pushed through them. The first colonia, Santa María la Ribera, is laid out on paper to the north-west, and a railway runs north to Guadalupe.',
+ o:'North is at the top.',
+ s:[[.63,.59,.07,.09,'The main square','The Zócalo, with the cathedral on its north side.'],
+    [.48,.56,.07,.04,'The Alameda','The park west of the centre.'],
+    [.43,.695,.05,.06,'La Ciudadela','The old tobacco factory, now a military citadel.'],
+    [.17,.22,.17,.22,'Santa María la Ribera','The first planned suburb (1861): streets named after trees, and a market plaza, with few houses built yet.'],
+    [.635,.12,.05,.21,'Railway to Guadalupe','The city’s first railway line, opened in 1857.'],
+    [.75,.12,.165,.29,'Key','Parishes, convents (asterisks mark suppressed ones), public buildings, schools and markets.'],
+    [.77,.445,.14,.065,'Population','The district 465,823; the capital about 200,000.']],
+ src:'David Rumsey Map Collection, via the <a href="https://archive.org/details/dr_plano-general-de-la-ciudad-de-mexico-ao-1865-mxico-lito-de-decaen-y-deb-14249000">Internet Archive</a>, CC BY-NC-SA 3.0.'},
+{id:'m1886',y:'1886',made:'Printed 1886',t:'Railways and new colonias',mk:'Plano general de la Ciudad de México · Debray lithographers for Valdés y Cueva and Pérez Márquez',
+ d:'The city claims 300,000 inhabitants. Railway yards have appeared on the north-west edge, tramlines (in red) converge on the centre, and new colonias have been laid out on paper grids, many of their lots still empty.',
+ o:'North is at the top.',
+ s:[[.65,.55,.075,.085,'Zócalo and cathedral','The cathedral, the main square with its garden, and the National Palace beside it.'],
+    [.43,.555,.10,.065,'The Alameda','The park, with tramlines running along it.'],
+    [.26,.27,.07,.21,'Railway yards','Tracks and sheds of the new railways on the city’s edge.'],
+    [.27,.60,.12,.25,'Toward Reforma','Roundabouts mark the new avenue leading to Chapultepec.'],
+    [.09,.20,.17,.12,'New colonias','Streets laid out before anything is built on them.'],
+    [.77,.16,.03,.24,'Population: 300,000','Printed along the edge of the index.'],
+    [.80,.14,.18,.27,'Index','Parishes, churches, public buildings and markets, by number.'],
+    [.0,.93,1,.07,'Advertisements','A pharmacy and other shops paid for the printing.']],
+ src:'David Rumsey Map Collection, via the <a href="https://archive.org/details/dr_plano-general-de-la-ciudad-de-mexico-1886-editores-j-valdes-y-cueva-f-11149000">Internet Archive</a>, CC BY-NC-SA 3.0.'},
+{id:'m1906',y:'1906',made:'Printed 1906',t:'The city and the valley',mk:'Plano perspectivo · Henry Wellge, Milwaukee',
+ d:'Wellge made bird’s-eye views of cities all over North America. Here the whole Federal District spreads to the mountains: a dense centre, new suburbs being laid out in the fields, and only a remnant of Lake Texcoco on the right, six years after the Gran Canal began draining the valley.',
+ o:'Looking north, with Chapultepec Castle on the left and the lake on the right.',
+ s:[[.08,.32,.09,.06,'Chapultepec Castle','Then the presidential residence, on its wooded hill.'],
+    [.585,.36,.04,.06,'Cathedral','The towers of the cathedral at the heart of the old grid.'],
+    [.81,.27,.15,.15,'What’s left of the lake','Lake Texcoco, already far from the city’s edge.'],
+    [.27,.50,.20,.16,'Streets before houses','Fields marked out with new roads: the suburbs to come.'],
+    [.47,.54,.14,.18,'A canal into the city','Probably the Canal de la Viga, the old water route from Xochimilco and Chalco.'],
+    [.42,.78,.12,.14,'Population 400,000','The caption gives 400,000 for the city and 550,000 for the Federal District.'],
+    [.74,.635,.22,.13,'Inset views','Volcanoes and landmark buildings in vignettes around the edge.']],
+ src:'<a href="https://www.loc.gov/item/2019360372/">Library of Congress</a>, Geography and Map Division, public domain.'},
+{id:'m1910',y:'1910',made:'Printed 1910',t:'The tramway city',mk:'Mexico Tramways Company · Rand McNally, New York',
+ d:'A company map of electric tram lines on the eve of the Revolution. Colonias such as Roma, Condesa and Santa María fill the land between the old centre and Chapultepec, and the Gran Canal now runs along the eastern edge.',
+ o:'North is at the top.',
+ s:[[.145,.54,.16,.22,'Bosque de Chapultepec','The park and castle at the west end of Reforma.'],
+    [.29,.46,.17,.15,'Paseo de la Reforma','The diagonal avenue with its roundabouts, now lined with colonias.'],
+    [.545,.405,.06,.05,'The Alameda','Its green rectangle at the meeting point of the tram lines.'],
+    [.32,.67,.09,.13,'A racetrack','The Condesa hippodrome. When it was built over, Avenida Ámsterdam kept its oval shape.'],
+    [.38,.54,.16,.16,'Roma and Condesa','Fashionable new colonias of the 1900s.'],
+    [.475,.23,.06,.14,'Railway yards','The Buenavista rail yards north of the centre.'],
+    [.92,.25,.06,.22,'Gran Canal','The drainage canal opened in 1900.'],
+    [.78,.62,.20,.27,'Key','Electric lines, mule lines, power plants and car barns.']],
+ src:'<a href="https://www.loc.gov/item/2012593202/">Library of Congress</a>, Geography and Map Division, public domain.'},
+{id:'m1932',y:'1932',made:'Printed 1932',t:'Hoy y ayer: today and yesterday',mk:'Emily Edwards · for the Mexican Light & Power Co. and the Mexico Tramways Co.',
+ d:'An illustrated map of the city after the Revolution. Colonias now fill the south and west, tram and bus lines (red and orange) run out to Coyoacán, San Ángel and Xochimilco, and the border pairs Aztec place-glyphs with the coats of arms of the conquerors and colonial towns.',
+ o:'North is at the top.',
+ s:[[.655,.335,.04,.05,'Zócalo and cathedral','The cathedral, the National Palace and the gardened Zócalo, with trams turning around it.'],
+    [.48,.50,.30,.10,'New colonias','Colonias Obrera, Hidalgo and others laid out south of the old centre.'],
+    [.34,.79,.31,.10,'The Pedregal','Still bare lava. From 1949 the university city would be built here.'],
+    [.82,.74,.09,.14,'Xochimilco','Canals and chinampas, the last working remnant of the lake.'],
+    [.10,.48,.07,.06,'Chapultepec','The park and castle on the western edge.'],
+    [.36,.06,.18,.13,'Eagle head','A giant eagle head drawn over the northern suburbs.'],
+    [.23,.13,.06,.045,'Sun Stone','The Aztec calendar stone, drawn near Azcapotzalco.'],
+    [.72,.78,.085,.12,'Title','“Concebido y ejecutado por Emily Edwards”.']],
+ src:'David Rumsey Map Collection, via the <a href="https://archive.org/details/dr_mapa-de-la-ciudad-de-mexico-y-alrededores-hoy-y-ayer-map-of-the-city-of-m-8979002">Internet Archive</a>, CC BY-NC-SA 3.0.'},
+{id:'m1986',y:'1986',made:'Imaged 23 March 1986',t:'The valley filled',mk:'Landsat 5 Thematic Mapper (NASA / US Geological Survey) · natural colour, 30 m per pixel',
+ d:'Six months after the 1985 earthquake, the city of some 15 million people fills the valley floor from mountain to mountain. Lake Texcoco is gone: its bed holds the airport, the vast grid of Nezahualcóyotl, and a few artificial ponds. Look for the grey of streets reaching up the slopes of the Sierra de Guadalupe.',
+ o:'North is at the top.',
+ s:[[.40,.50,.04,.04,'The old centre','The colonial grid around the Zócalo, now a small part of the city.'],
+    [.58,.52,.17,.12,'Nezahualcóyotl','A grid laid out on the dried bed of Lake Texcoco, mostly settled since the 1960s; over a million people lived here by 1980.'],
+    [.51,.48,.11,.065,'The airport','Benito Juárez International, its runways on former lakebed.'],
+    [.66,.235,.075,.06,'El Caracol','A spiral evaporation pond, used to extract soda from the old lake’s brine.'],
+    [.72,.43,.09,.06,'Lago Nabor Carrillo','An artificial lake dug in the early 1980s on the Texcoco lakebed.'],
+    [.34,.17,.26,.19,'Sierra de Guadalupe','Mountains the city is flowing around; houses already climb the lower slopes.'],
+    [.285,.525,.04,.035,'Chapultepec','The forest park, a dark green patch in the west.'],
+    [.265,.685,.07,.06,'Ciudad Universitaria','The university city, built on the Pedregal lava from 1949; the oval is the Olympic stadium.'],
+    [.365,.745,.03,.025,'Estadio Azteca','Three months after this image, it hosted the 1986 World Cup final.'],
+    [.47,.79,.13,.08,'Xochimilco','The canals and chinampas, being squeezed by new suburbs.']],
+ src:'Landsat 5 scenes 026/046 and 026/047 from the <a href="https://www.usgs.gov/landsat-missions">US Geological Survey</a> archive, public domain; stitched and colour-balanced for this page.'},
+{id:'m2016',y:'2016',made:'Photographed 2016',t:'From the space station',mk:'Astronaut photograph, ISS Expedition 46 (NASA)',
+ d:'Everything in this frame was lake, marsh or lakeshore when Cortés arrived. Now it is continuous city: street grids, warehouses and the international airport, built on the dry bed of Lake Texcoco.',
+ o:'Taken at an angle from orbit; north is not at the top.',
+ s:[[.46,.70,.17,.30,'The airport','Benito Juárez International Airport, on the old lakebed.'],
+    [.46,.47,.14,.12,'Sports grounds','Probably the Magdalena Mixhuca complex, home of the Autódromo racetrack.'],
+    [.34,.20,.11,.14,'Market warehouses','A huge grid of long sheds, typical of the city’s wholesale markets.']],
+ src:'NASA, via <a href="https://commons.wikimedia.org/wiki/File:ISS-46_Mexico_City,_Mexico.jpg">Wikimedia Commons</a>, public domain (3,840 px copy).'}
+];
+const $=id=>document.getElementById(id);
+const strip=$('strip');
+strip.innerHTML=MAPS.map((m,i)=>`<li><button data-i="${i}" aria-current="false"><img src="z/t_${m.id}.jpg" alt="" loading="lazy"><b>${m.y}</b><span>${m.t}</span></button></li>`).join('');
+
+let viewer=null,cur=-1,size=null,activeSpot=-1;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(window.OpenSeadragon){
+  viewer=OpenSeadragon({element:$('osd'),prefixUrl:'',showNavigationControl:false,showNavigator:innerWidth>600,navigatorPosition:'TOP_LEFT',navigatorSizeRatio:.16,
+    maxZoomPixelRatio:2.5,visibilityRatio:.6,animationTime:reduce?0:1.1,springStiffness:reduce?100:7,crossOriginPolicy:false,
+    gestureSettingsMouse:{clickToZoom:false,dblClickToZoom:true},imageLoaderLimit:6});
+  viewer.addHandler('open',()=>{size=viewer.world.getItemAt(0).getContentSize();$('load').style.display='none';addMarkers()});
+  viewer.addHandler('open-failed',()=>{$('load').textContent='This map could not be loaded.'});
+}else{$('load').textContent='The map viewer could not load. Check your connection and reload.'}
+
+function rectFor(s,pad=0){const k=size.y/size.x;const[x,y,w,h]=s;return new OpenSeadragon.Rect(x-w*pad,(y-h*pad)*k,w*(1+2*pad),h*(1+2*pad)*k)}
+function addMarkers(){
+  viewer.clearOverlays();
+  MAPS[cur].s.forEach((s,i)=>{const el=document.createElement('div');el.className='hs'+(i===activeSpot?' on':'');el.title=s[4];el.dataset.i=i;
+    el.innerHTML=`<i>${i+1}</i>`;viewer.addOverlay({element:el,location:rectFor(s)});
+    new OpenSeadragon.MouseTracker({element:el,clickHandler:()=>focusSpot(i)});});
+}
+function focusSpot(i){
+  activeSpot=i;const s=MAPS[cur].s[i];
+  document.querySelectorAll('.spots button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  document.querySelectorAll('.hs').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+  if(viewer&&size)viewer.viewport.fitBoundsWithConstraints(rectFor(s,.35));
+  updateBar();
+}
+function show(i,push=true){
+  i=(i+MAPS.length)%MAPS.length;if(i===cur)return;cur=i;activeSpot=-1;size=null;const m=MAPS[i];
+  $('dates').textContent=m.y===m.made?m.made:`Shows ${m.y} · ${m.made}`;
+  $('title').textContent=m.t;$('maker').textContent=m.mk;$('desc').textContent=m.d;$('orient').textContent=m.o;$('src').innerHTML='Source: '+m.src;
+  $('spots').innerHTML=m.s.map((s,k)=>`<li><button data-i="${k}"><i>${k+1}</i><div><b>${s[4]}</b><span>${s[5]}</span></div></button></li>`).join('');
+  strip.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+  const sb=strip.querySelector(`button[data-i="${i}"]`);sb.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduce?'auto':'smooth'});
+  updateBar();drawLoc(m);
+  if(viewer){$('load').style.display='';$('load').textContent='Loading map…';viewer.open(`z/${m.id}.dzi`)}
+  if(push&&location.hash!=='#'+m.id)history.replaceState(null,'','#'+m.id);
+}
+strip.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('spots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=$('viewer').getBoundingClientRect();
+  if(r.top<0||r.bottom>innerHeight)$('viewer').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});focusSpot(+b.dataset.i)});
+function updateBar(){const S=MAPS[cur].s,n=S.length;
+  $('btxt').innerHTML=activeSpot<0?`<b>${n} details to explore</b><span>Tap › to start, or tap a numbered box.</span>`:`<b>${activeSpot+1}/${n} · ${S[activeSpot][4]}</b><span>${S[activeSpot][5]}</span>`;$('btxt').scrollTop=0}
+$('sprev').addEventListener('click',()=>{const n=MAPS[cur].s.length;focusSpot(activeSpot<=0?n-1:activeSpot-1)});
+$('snext').addEventListener('click',()=>{const n=MAPS[cur].s.length;focusSpot((activeSpot+1)%n)});
+$('zin').addEventListener('click',()=>viewer&&viewer.viewport.zoomBy(1.6));
+$('zout').addEventListener('click',()=>viewer&&viewer.viewport.zoomBy(1/1.6));
+$('home').addEventListener('click',()=>{activeSpot=-1;document.querySelectorAll('.hs.on,.spots .on').forEach(e=>e.classList.remove('on'));updateBar();viewer&&viewer.viewport.goHome()});
+function setMax(on){$('viewer').classList.toggle('max',on);document.body.classList.toggle('lock',on);$('fs').setAttribute('aria-label',on?'Exit enlarged view':'Enlarge viewer');$('fs').textContent=on?'✕':'⛶'}
+$('fs').addEventListener('click',()=>setMax(!$('viewer').classList.contains('max')));
+$('hsbtn').addEventListener('click',()=>{const on=$('hsbtn').getAttribute('aria-pressed')!=='true';$('hsbtn').setAttribute('aria-pressed',on);$('hsbtn').setAttribute('aria-label',on?'Hide markers':'Show markers');$('hsbtn').style.opacity=on?1:.5;$('viewer').classList.toggle('hide-hs',!on)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('viewer').classList.contains('max'))setMax(false);if(e.target.closest('input,#osd,.viewer'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+const LAKES=[
+ {n:'Lago de Texcoco',lab:[19.47,-99.0],an:[19.475,-98.975],s:[[1325,1],[1519,1],[1600,.95],[1700,.86],[1790,.74],[1860,.63],[1900,.47],[1930,.3],[1950,.18],[1970,.11],[1990,.085],[2025,.075]],
+  pts:[[19.355,-99.14],[19.38,-99.165],[19.405,-99.178],[19.44,-99.18],[19.465,-99.175],[19.49,-99.16],[19.495,-99.135],[19.5,-99.11],[19.53,-99.075],[19.58,-99.05],[19.6,-99.03],[19.58,-98.99],[19.555,-98.95],[19.53,-98.91],[19.505,-98.9],[19.47,-98.915],[19.44,-98.935],[19.425,-98.965],[19.395,-98.975],[19.385,-99.0],[19.375,-99.04],[19.36,-99.075],[19.358,-99.1],[19.352,-99.125]]},
+ {n:'Lago de Xochimilco',lab:[19.285,-99.09],an:[19.272,-99.09],s:[[1325,1],[1800,.95],[1900,.72],[1950,.38],[1980,.27],[2025,.22]],
+  pts:[[19.33,-99.13],[19.331,-99.1],[19.33,-99.075],[19.315,-99.04],[19.3,-99.01],[19.29,-99.0],[19.255,-99.0],[19.245,-99.04],[19.25,-99.08],[19.255,-99.12],[19.27,-99.15],[19.29,-99.16],[19.31,-99.15],[19.325,-99.14]]},
+ {n:'Lago de Chalco',lab:[19.262,-98.94],an:[19.268,-98.955],s:[[1325,1],[1850,.95],[1890,.78],[1905,.25],[1915,0],[1975,0],[1995,.1],[2025,.13]],
+  pts:[[19.3,-99.02],[19.3,-98.96],[19.29,-98.92],[19.275,-98.89],[19.25,-98.88],[19.23,-98.9],[19.225,-98.94],[19.232,-98.98],[19.245,-99.02],[19.27,-99.03]]},
+ {n:'Lago de Xaltocan',lab:[19.67,-99.04],an:[19.69,-99.04],s:[[1325,1],[1600,.95],[1800,.62],[1900,.3],[1950,.1],[2025,.05]],
+  pts:[[19.605,-99.06],[19.64,-99.1],[19.69,-99.12],[19.74,-99.11],[19.78,-99.07],[19.78,-98.99],[19.74,-98.97],[19.7,-98.96],[19.65,-98.98],[19.615,-99.02]]}
+];
+
+const COV={m1541:{p:[19.4326,-99.1332],n:'Symbolic: the island of Tenochtitlan, not a measured area.'},
+ m1524:{b:[19.37,19.5,-99.2,-99.06]},m1550:{b:[19.3,19.58,-99.26,-98.98]},
+ m1628:{b:[19.415,19.45,-99.18,-99.11],dir:90},m1690:{b:[19.415,19.45,-99.17,-99.11],dir:90},m1778:{b:[19.41,19.455,-99.16,-99.11]},m1793:{b:[19.41,19.455,-99.165,-99.11]},m1847:{b:[19.24,19.45,-99.25,-99.05]},m1856:{b:[19.415,19.45,-99.17,-99.11],dir:90},
+ m1865:{b:[19.405,19.46,-99.175,-99.11]},m1886:{b:[19.4,19.465,-99.18,-99.1]},m1906:{b:[19.38,19.48,-99.21,-99.07],dir:0},m1910:{b:[19.38,19.475,-99.21,-99.1]},m1932:{b:[19.27,19.5,-99.22,-99.07]},m1986:{b:[19.17,19.72,-99.33,-98.86]},m2016:{b:[19.37,19.48,-99.16,-99.02]}};
+const YR={m1541:1325,m1524:1519,m1550:1550,m1628:1628,m1690:1690,m1778:1778,m1793:1793,m1847:1847,m1856:1856,m1865:1865,m1886:1886,m1906:1906,m1910:1910,m1932:1932,m1986:1986,m2016:2016};
+const LAT0=19.4326,LON0=-99.1332,KX=111.32*Math.cos(LAT0*Math.PI/180),KY=110.57;
+const P=([la,lo])=>[(lo-LON0)*KX,(LAT0-la)*KY];
+const kf=(a,y)=>{if(y<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(y<=a[i][0]){const[x0,v0]=a[i-1],[x1,v1]=a[i];return v0+(v1-v0)*(y-x0)/(x1-x0)}return a[a.length-1][1]};
+function smooth(p){const n=p.length,f=v=>v.toFixed(2);let d=`M${f(p[0][0])},${f(p[0][1])}`;
+  for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+=`C${f(b[0]+(c[0]-a[0])/6)},${f(b[1]+(c[1]-a[1])/6)} ${f(c[0]-(e[0]-b[0])/6)},${f(c[1]-(e[1]-b[1])/6)} ${f(c[0])},${f(c[1])}`}return d+'Z'}
+const TODAY=(()=>{const L=[[90,21,28],[57,16,20],[125,13,28],[268,11,28],[318,17,22],[352,13,20]],pts=[];
+  for(let i=0;i<72;i++){const a=i*5,q=a*Math.PI/180;let v=14.8;for(const[d,x,w]of L){const df=Math.abs(((a-d)%360+540)%360-180);v+=x*Math.exp(-((df/w)**2))}
+    v*=1+.1*(.55*Math.sin(5*q+1)+.3*Math.sin(11*q+2.3));pts.push([v*Math.cos(q),-v*Math.sin(q)])}return smooth(pts)})();
+const PLACES=[[19.4326,-99.1332,'Centre',1],[19.514,-98.883,'Texcoco',0,1],[19.262,-99.105,'Xochimilco',0],[19.42,-99.182,'Chapultepec',0,1],[19.601,-99.05,'Ecatepec',0]];
+const DIRN={0:'north',90:'east',180:'south',270:'west'};
+function drawLoc(m){const y=YR[m.id],c=COV[m.id];let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>
+  <rect x="-20" y="-28" width="50" height="50" fill="light-dark(#e6e4d8,#23292a)"/>`;
+  for(const l of LAKES){const s=kf(l.s,y);if(s<.01)continue;const A=P(l.an);h+=`<path d="${smooth(l.pts.map(P).map(([x,z])=>[A[0]+(x-A[0])*s,A[1]+(z-A[1])*s]))}" fill="light-dark(#8ec7bd,#2f7f76)"/>`}
+  h+=`<path d="${TODAY}" fill="light-dark(rgba(60,60,60,.07),rgba(255,255,255,.05))" stroke="var(--mute)" stroke-width=".35" stroke-dasharray="1 .8"/>`;
+  for(const[la,lo,n,main,lf]of PLACES){const[x,z]=P([la,lo]);h+=`<circle cx="${x}" cy="${z}" r="${main?.55:.4}" fill="var(--ink)"/><text x="${lf?x-.9:x+.9}" y="${z+.6}" text-anchor="${lf?'end':'start'}" font-size="${main?1.9:1.6}" fill="var(--ink)" ${main?'font-weight="700"':''}>${n}</text>`}
+  let cx,cz,r;
+  if(c.p){[cx,cz]=P(c.p);r=1.4;h+=`<circle cx="${cx}" cy="${cz}" r="${r}" fill="none" stroke="var(--acc)" stroke-width=".55"/><circle cx="${cx}" cy="${cz}" r="${r+1.6}" fill="none" stroke="var(--acc)" stroke-width=".25" opacity=".6"/>`}
+  else{const[x0,z0]=P([c.b[1],c.b[2]]),[x1,z1]=P([c.b[0],c.b[3]]);cx=(x0+x1)/2;cz=(z0+z1)/2;r=Math.hypot(x1-x0,z1-z0)/2;
+    h+=`<rect x="${x0}" y="${z0}" width="${x1-x0}" height="${z1-z0}" fill="color-mix(in srgb,var(--acc) 18%,transparent)" stroke="var(--acc)" stroke-width=".55" rx=".3"/>`;
+    if(r<5)h+=`<circle cx="${cx}" cy="${cz}" r="${r+1.6}" fill="none" stroke="var(--acc)" stroke-width=".25" opacity=".6"/>`}
+  if(c.dir!=null){const b=c.dir*Math.PI/180,vx=Math.sin(b),vz=-Math.cos(b),s0=r+9,s1=r+1.8;
+    h+=`<line x1="${cx-vx*s0}" y1="${cz-vz*s0}" x2="${cx-vx*s1}" y2="${cz-vz*s1}" stroke="var(--acc)" stroke-width=".6" marker-end="url(#ah)"/><text x="${cx-vx*(s0+1)}" y="${cz-vz*(s0+1)+(vz>0?-0.6:1.8)}" font-size="1.7" fill="var(--acc)" font-weight="700" text-anchor="middle">Looking ${DIRN[c.dir]}</text>`}
+  h+=`<g font-size="1.5" fill="var(--mute)"><text x="-19" y="-26">N ↑</text><line x1="19" y1="20" x2="29" y2="20" stroke="var(--mute)" stroke-width=".3"/><text x="24" y="19.2" text-anchor="middle">10 km</text></g>`;
+  $('loc').innerHTML=h;
+  $('loccap').textContent=(c.n?c.n+' ':'Pink box: roughly the area this map shows. ')+`Lakes as they were about ${y}; dashed line: today’s built-up area.`;
+}
+const fromHash=()=>{const k=MAPS.findIndex(m=>'#'+m.id===location.hash);return k<0?0:k};
+addEventListener('hashchange',()=>show(fromHash(),false));
+show(fromHash(),false);
+}
+</script>
+</body>
+</html>
