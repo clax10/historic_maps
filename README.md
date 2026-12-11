@@ -12,6 +12,7 @@ https://clax10.github.io/historic_maps/.
   - `openseadragon.min.js`: a local copy of OpenSeadragon 5.0.1.
   - `z/<id>.dzi` and `z/<id>_files/`: Deep Zoom tiles (2046 px JPEG tiles, 1 px overlap); `z/t_<id>.jpg`: the
     377 × 300 thumbnail in the date strip. Map ids are `m` plus the year the map shows (`m1628`).
+- `manifest.webmanifest`, `sw.js`, `pwa.js`, `favicon.ico`/`favicon.svg`, and `icons/`: Progressive Web App metadata, faceted compass-rose favicons/app icons, app-shell precaching, and bounded offline DZI tile caching (`hm-maps-v1`).
 - `tools/dzi.py`: cuts a scan into Deep Zoom tiles.
 - `.nojekyll`: serve files as they are (no Jekyll build).
 

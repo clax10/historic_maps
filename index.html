@@ -6,7 +6,17 @@
 <title>Historic city maps</title>
 <meta name="description" content="Historical maps of cities at full resolution: zoom into the original scans and follow marked details to see how each city grew.">
 <link rel="canonical" href="https://clax10.github.io/historic_maps/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%23b8134f%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23b8134f%22/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#eef0ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111516" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Historic Maps">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya San
 main{max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,64px) max(4vw,16px)}
 h1,h2{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lede{color:var(--mute);max-width:62ch;margin:.6em 0 2em}
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 a.city{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}
@@ -29,7 +40,7 @@ a.city span{display:inline-block;margin-top:.6em;color:var(--acc);font-weight:70
 </head>
 <body>
 <main>
-<h1>Historic city maps</h1>
+<div class="top"><h1>Historic city maps</h1><button id="pwa-install" class="pwa-install" type="button" hidden>Install app</button></div>
 <p class="lede">Original maps of cities across the centuries, at full resolution. Pick a city, zoom into the scans, and follow the numbered details to see how it grew.</p>
 <ul>
  <li><a class="city" href="mexico-city/"><img src="mexico-city/z/t_m1628.jpg" alt="Detail of the 1628 view of Mexico City"><div><h2>Mexico City</h2><p>From Tenochtitlan on its island in 1325 to the megacity from orbit in 1986.</p><span>14 maps →</span></div></a></li>
@@ -41,5 +52,6 @@ a.city span{display:inline-block;margin-top:.6em;color:var(--acc);font-weight:70
  <li><a class="city" href="canberra/"><img src="canberra/z/t_m1912.jpg" alt="Detail of André Bérard’s 1912 Beaux-Arts bird’s-eye view of Canberra"><div><h2>Canberra</h2><p>From empty 1909 valley contours and the Griffins’ competition geometry to Bérard’s Beaux-Arts dream, pre-lake 1950 and the dammed capital from orbit in 1994.</p><span>7 maps →</span></div></a></li>
 </ul>
 </main>
+<script src="pwa.js" defer></script>
 </body>
 </html>
