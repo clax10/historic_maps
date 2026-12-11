@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>London in six maps</title>
-<meta name="description" content="Six historical maps and panoramas of London, from Braun & Hogenberg’s 1572 prospect and Hollar’s 1647 Long View to the 1930 Pictorial Map. Zoom into the original scans and follow numbered details to see how the city grew.">
+<title>London in eight maps</title>
+<meta name="description" content="Eight historical maps, panoramas and orbital views of London, from Braun & Hogenberg’s 1572 prospect and Hollar’s 1647 Long View to Kerry Lee’s 1965 pictorial London and a 1985 Landsat 5 satellite view.">
 <link rel="canonical" href="https://clax10.github.io/historic_maps/london/">
-<meta property="og:title" content="London in six maps">
-<meta property="og:description" content="Six historical maps and panoramas of London, from Braun & Hogenberg’s 1572 prospect and Hollar’s 1647 Long View to the 1930 Pictorial Map.">
+<meta property="og:title" content="London in eight maps">
+<meta property="og:description" content="Eight historical maps, panoramas and orbital views of London, from Braun & Hogenberg’s 1572 prospect to Kerry Lee’s 1965 pictorial map and 1985 from orbit.">
 <meta property="og:url" content="https://clax10.github.io/historic_maps/london/">
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%23b8134f%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23b8134f%22/%3E%3C/svg%3E">
@@ -88,8 +88,8 @@ h3.sm{font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mute);margin-top:
 <body>
 <header class="band"><div class="wrap">
 <p class="crumb"><a href="../">← All cities</a></p>
-<h1>London in six maps</h1>
-<p class="lede">From Elizabethan Thames-side playhouses and Hollar’s sweeping 1647 skyline to the Crystal Palace seen from a balloon and a playful interwar pictorial guide. Zoom in to trace how London crossed its old walls and filled the Thames basin.</p>
+<h1>London in eight maps</h1>
+<p class="lede">From Elizabethan Thames-side playhouses and Hollar’s sweeping 1647 skyline to the Crystal Palace seen from a balloon, Kerry Lee’s 1965 illustrated city and a 1985 orbital view of Greater London. Zoom in to trace how London crossed its old walls and filled the Thames basin.</p>
 </div></header>
 
 <main class="band" style="padding-top:6px"><div class="wrap">
@@ -124,9 +124,9 @@ h3.sm{font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mute);margin-top:
 <section class="band"><div class="wrap">
 <h2 style="font-size:clamp(24px,2.6vw,32px);margin-bottom:12px">About these maps</h2>
 <div class="notes">
-<p>These scans come from the Library of Congress, the David Rumsey Map Collection (via the Internet Archive), the London Museum (via Google Art Project), and historic collections digitised on Wikimedia Commons. Most are tiled at 9,000–14,000 pixels across so tiny street labels, church spires and ships remain sharp.</p>
-<p>Each work looks at the Thames differently. Braun & Hogenberg (1572), Morgan (1682), Rocque (1746) and Geographia (1930) put north at the top; Hollar’s 1647 etching stands on Southwark Bankside looking north across the river; and the 1851 Balloon View hovers over Hampstead looking south across the entire city.</p>
-<p>Geographia’s 1930 pictorial map is shared by the David Rumsey Map Collection under CC BY-NC-SA 3.0. All other plates are in the public domain.</p>
+<p>These scans come from the Library of Congress, the David Rumsey Map Collection (directly and via the Internet Archive), the London Museum (via Google Art Project), Wikimedia Commons, and USGS Landsat 5 data from June 1985. Historical engravings and pictorial maps are tiled at 8,500–14,000 pixels across so street labels, church spires and ships remain sharp.</p>
+<p>Each work looks at the Thames differently. Braun & Hogenberg (1572), Morgan (1682), Rocque (1746), Geographia (1930), Kerry Lee (1965) and Landsat 5 (1985) put north at the top; Hollar’s 1647 etching stands on Southwark Bankside looking north across the river; and the 1851 Balloon View hovers over Hampstead looking south across the entire city.</p>
+<p>Geographia’s 1930 pictorial map and Kerry Lee’s 1965 Bastion of Liberty map are shared by the David Rumsey Map Collection under CC BY-NC-SA 3.0. All other plates and the 1985 Landsat scene are in the public domain.</p>
 </div>
 </div></section>
 
@@ -195,7 +195,30 @@ const MAPS=[
     [.76,.74,.11,.17,'Elephant & Castle','A literal elephant wearing a castle turret, typical of the humorous vignettes tucked into every quarter.'],
     [.45,.19,.07,.08,'The B.B.C.','Broadcasting House on Portland Place beside Regent’s Park and the British Museum.'],
     [.03,.03,.18,.38,'Theatres & Cinemas guides','Two fold-out West End street indexes attached along the left margin.']],
- src:'David Rumsey Map Collection, via the <a href="https://archive.org/details/dr_the-new-pictorial-map-of-london-chief-places-of-interest-pictorially-prese-9989002">Internet Archive</a>, CC BY-NC-SA 3.0.'}
+ src:'David Rumsey Map Collection, via the <a href="https://archive.org/details/dr_the-new-pictorial-map-of-london-chief-places-of-interest-pictorially-prese-9989002">Internet Archive</a>, CC BY-NC-SA 3.0.'},
+{id:'m1965',y:'c. 1965',made:'Published c. 1965',t:'London, The Bastion of Liberty',
+ mk:'Kerry Lee · Pictorial Maps Ltd.',
+ o:'North is at the top; illustrated vignettes of Greater London landmarks frame all four borders.',
+ note:'Kerry Lee’s postwar souvenir panorama celebrates a London rebuilt from the Blitz: Heathrow airliners replace Croydon on the western margin, the 1956 Crystal Palace television tower replaces the burned Victorian glass palace, and a tribute scroll honours the recently deceased Sir Winston Churchill.',
+ s:[[.67,.18,.23,.29,'Title & Churchill Tribute','Kerry Lee’s banner and scroll quoting Churchill’s 1940 vow — referencing “the late Sir Winston S. Churchill” dates this printing to 1965.'],
+    [.61,.44,.16,.19,'St Paul’s & The City','Wren’s white dome rising above postwar City streets, Blackfriars and the red City crest.'],
+    [.74,.70,.12,.14,'Tower of London & Tower Bridge','The historic fortress guarding the Pool of London beside Tower Bridge and the Thames docks.'],
+    [.29,.55,.20,.20,'Westminster & Buckingham Palace','Buckingham Palace and St James’s Park beside Big Ben, the Houses of Parliament and Westminster Abbey.'],
+    [.11,.29,.19,.20,'Hyde Park & Kensington Gardens','The Serpentine, Rotten Row, Marble Arch and the Albert Memorial framed by park trees.'],
+    [.04,.27,.07,.10,'London Airport (Heathrow)','A four-engine airliner vignette marking Heathrow as postwar London Airport on the left margin.'],
+    [.53,.84,.15,.10,'Crystal Palace TV Mast','In place of the glass hall burned in 1936, the bottom border depicts the 1956 Crystal Palace television tower.']],
+ src:'David Rumsey Map Collection (<a href="https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~278925~90052016">RUMSEY~8~1~278925~90052016</a>), CC BY-NC-SA 3.0.'},
+{id:'m1985',y:'1985',made:'Imaged 2 June 1985',t:'Greater London from orbit',
+ mk:'Landsat 5 Thematic Mapper (NASA / US Geological Survey) · natural colour, 30 m per pixel',
+ o:'North is at the top.',
+ note:'Captured in June 1985 across 47 km of the Thames basin, this cloud-free orbital scene catches London on the cusp of late-century transformation: the M25 orbital motorway cuts white chalk lines through the southern Green Belt, while the Isle of Dogs and Royal Docks lie as still, empty water basins three years before Canary Wharf broke ground in 1988.',
+ s:[[.36,.40,.18,.16,'Central London & Royal Parks','Hyde Park, Regent’s Park and the dense City grid curving north of the Thames — compare Hollar’s 1647 shoreline.'],
+    [.58,.47,.20,.10,'Docklands & Isle of Dogs (1985)','Empty rectangular docks along the Isle of Dogs and Royal Docks, photographed three years before Canary Wharf broke ground in 1988.'],
+    [.18,.62,.14,.16,'Richmond Park & Thames Bends','The wooded deer park tucked inside the Kingston–Twickenham reach beside Kew Gardens.'],
+    [.54,.03,.14,.28,'Lee Valley Reservoirs','Geometric drinking-water reservoirs stepping north past Tottenham beside dark-green Epping Forest.'],
+    [.02,.76,.14,.14,'Walton & Molesey Reservoirs','Large rectangular Surrey reservoirs flanking the southern Thames loop near Hampton Court.'],
+    [.80,.74,.19,.24,'Green Belt & M25 Motorway','Greenbelt farmland on the North Downs crossed by the bright chalk scar of the M25 orbital motorway.']],
+ src:'USGS / NASA Landsat 5 Thematic Mapper scene <code>LT05_L2SP_201024_19850602_02_T1</code> (2 June 1985), via <a href="https://earthexplorer.usgs.gov/">USGS EarthExplorer</a>, public domain.'}
 ];
 const $=id=>document.getElementById(id);
 const strip=$('strip');
@@ -273,9 +296,11 @@ const COV={
   m1682:{b:[51.496,51.528,-0.142,-0.062]},
   m1746:{b:[51.486,51.532,-0.162,-0.045]},
   m1851:{b:[51.485,51.555,-0.195,-0.025],dir:180},
-  m1930:{b:[51.488,51.536,-0.185,-0.085]}
+  m1930:{b:[51.488,51.536,-0.185,-0.085]},
+  m1965:{b:[51.482,51.542,-0.205,-0.055]},
+  m1985:{b:[51.34,51.68,-0.44,0.24]}
 };
-const YR={m1572:1572,m1647:1647,m1682:1682,m1746:1746,m1851:1851,m1930:1930};
+const YR={m1572:1572,m1647:1647,m1682:1682,m1746:1746,m1851:1851,m1930:1930,m1965:1965,m1985:1985};
 const PLACES=[[51.5138,-0.0984,'City / St Paul’s',1],[51.4995,-0.1248,'Westminster',0,1],[51.5081,-0.0759,'Tower',0],[51.556,-0.165,'Hampstead',0,1],[51.482,-0.005,'Greenwich',0],[51.545,-0.005,'Stratford',0]];
 const DIRN={0:'north',90:'east',180:'south',270:'west'};
 function drawLoc(m){const y=YR[m.id],c=COV[m.id];let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>

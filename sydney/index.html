@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sydney in six maps</title>
-<meta name="description" content="Six historical maps and bird’s-eye views of Sydney, from the 1802 Baudin expedition copperplates to H. E. C. Robinson’s 1922 Aeroplane Map. Zoom into the original scans and follow the numbered details.">
+<title>Sydney in seven maps</title>
+<meta name="description" content="Seven historical maps, bird’s-eye views and orbital imagery of Sydney, from the 1802 Baudin expedition copperplates to H. E. C. Robinson’s 1922 Aeroplane Map and a 1996 Landsat 5 satellite mosaic.">
 <link rel="canonical" href="https://clax10.github.io/historic_maps/sydney/">
-<meta property="og:title" content="Sydney in six maps">
-<meta property="og:description" content="Six historical maps and bird’s-eye views of Sydney, from the 1802 Baudin expedition copperplates to H. E. C. Robinson’s 1922 Aeroplane Map.">
+<meta property="og:title" content="Sydney in seven maps">
+<meta property="og:description" content="Seven historical maps, bird’s-eye views and orbital imagery of Sydney, from the 1802 Baudin expedition copperplates to Robinson’s 1922 Aeroplane Map and 1996 from orbit.">
 <meta property="og:url" content="https://clax10.github.io/historic_maps/sydney/">
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%23b8134f%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23b8134f%22/%3E%3C/svg%3E">
@@ -88,8 +88,8 @@ h3.sm{font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mute);margin-top:
 <body>
 <header class="band"><div class="wrap">
 <p class="crumb"><a href="../">← All cities</a></p>
-<h1>Sydney in six maps</h1>
-<p class="lede">From a French scientific expedition’s 1802 copperplates of a sandstone cove settlement to Fullwood’s crowded Victorian panorama and H. E. C. Robinson’s 1922 Aeroplane Map before the Harbour Bridge was built.</p>
+<h1>Sydney in seven maps</h1>
+<p class="lede">From a French scientific expedition’s 1802 copperplates of a sandstone cove settlement to Fullwood’s crowded Victorian panorama, Robinson’s 1922 Aeroplane Map, and the Harbour Basin from orbit in 1996.</p>
 </div></header>
 
 <main class="band" style="padding-top:6px"><div class="wrap">
@@ -123,7 +123,7 @@ h3.sm{font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mute);margin-top:
 <section class="band"><div class="wrap">
 <h2 style="font-size:28px;margin-bottom:14px">About these scans</h2>
 <div class="notes">
- <p>All six sheets are unretouched high-resolution archival scans from the David Rumsey Map Collection, the City of Sydney Archives, the UK Hydrographic Office, and the Library of Congress. Every seam, marginalia note and fold appears exactly as preserved.</p>
+ <p>The six historical plates (1802–1922) are unretouched archival scans from the David Rumsey Map Collection, the City of Sydney Archives, the UK Hydrographic Office, and the Library of Congress; the 1996 view is stitched from two cloud-free US Geological Survey Landsat 5 satellite passes from 8 December 1996.</p>
  <p>Two early surveys — Lesueur &amp; Ronsard’s 1802 French plan and Francis Webb Sheilds’s 1845 City Surveyor map — orient Sydney with west toward the top and north to the right so the coves of Circular Quay, Farm Cove and Woolloomooloo read horizontally down the page.</p>
  <p>Keyboard shortcuts: left and right arrow keys switch maps; Esc exits the enlarged view. Scroll, pinch or double-click zooms smoothly through the multi-resolution tile pyramid.</p>
 </div>
@@ -206,6 +206,19 @@ const MAPS=[
   [0.165,0.365,0.220,0.265,'Pyrmont Bridge & Darling Harbour','The swinging Pyrmont Bridge linking Pyrmont’s wool stores and goods yards across busy coal jetties.'],
   [0.490,0.725,0.210,0.160,'Central Station & Surry Hills','Steam locomotives fanning south from Central Station’s vaulted concourse through Redfern.'],
   [0.065,0.065,0.250,0.175,'Aviation Cartouche','Early biplane hovering above the ornate banner proclaiming an “Aeroplane Map of Sydney”.']
+ ]},
+{id:'m1996',y:1996,made:'Imaged 8 December 1996',t:'Greater Sydney from orbit',
+ mk:'Landsat 5 Thematic Mapper (NASA / US Geological Survey) · natural colour, 30 m per pixel',
+ o:'North is at the top.',
+ note:'Mosaicked from two cloud-free same-pass December 1996 frames spanning 50 km of the Cumberland Plain and sandstone coast, this natural-colour satellite view bridges colonial Port Jackson to the late-20th-century metropolis — catching the cleared Homebush Bay industrial peninsula mid-remediation four years before the 2000 Summer Olympics.',
+ src:'USGS / NASA Landsat 5 Thematic Mapper scenes <code>LT05_L2SP_089083_19961208_02_T1</code> and <code>089084</code> (8 December 1996), via <a href="https://earthexplorer.usgs.gov/">USGS EarthExplorer</a>, public domain.',
+ s:[
+  [0.670,0.400,0.230,0.180,'Sydney Harbour & CBD','The ria harbour from Balmain past the Harbour Bridge and Opera House to the Heads, framed by eastern suburbs beaches down to Bondi.'],
+  [0.400,0.420,0.120,0.110,'Homebush Bay Olympic Site','Cleared industrial Brickpit and State Abattoirs peninsula beside the Parramatta River, mid-remediation four years before the 2000 Sydney Olympics.'],
+  [0.600,0.650,0.210,0.230,'Botany Bay, Airport & Port Botany','Sydney Airport’s parallel Kingsford Smith runways and the container terminal jutting into Botany Bay, facing historic Kurnell Peninsula.'],
+  [0.070,0.340,0.290,0.140,'Parramatta & Prospect Reservoir','The crescent embankment of Prospect Reservoir supplying Sydney’s water west of Parramatta and the broad western suburbs plain.'],
+  [0.080,0.740,0.380,0.230,'Georges River & Royal National Park','Sandstone gorges of the Georges and Woronora rivers winding north from the dark bushland plateau of Royal National Park.'],
+  [0.520,0.040,0.430,0.280,'Ku-ring-gai & Northern Beaches','Deep bushland ridges of Ku-ring-gai Chase and Garigal National Parks sloping east to Manly and the Northern Beaches surf coast.']
  ]}
 ];
 
@@ -284,9 +297,10 @@ const COV={
   m1845:{b:[-33.892,-33.853,151.185,151.229]},
   m1888:{b:[-33.882,-33.848,151.196,151.236],dir:45},
   m1890:{b:[-33.902,-33.812,151.162,151.300]},
-  m1922:{b:[-33.896,-33.840,151.182,151.230]}
+  m1922:{b:[-33.896,-33.840,151.182,151.230]},
+  m1996:{b:[-34.08,-33.64,150.84,151.34]}
 };
-const YR={m1802:1802,m1802v:1802,m1845:1845,m1888:1888,m1890:1890,m1922:1922};
+const YR={m1802:1802,m1802v:1802,m1845:1845,m1888:1888,m1890:1890,m1922:1922,m1996:1996};
 const PLACES=[[-33.861,151.211,'Sydney Cove',1,1],[-33.838,151.206,'North Sydney',0,1],[-33.822,151.286,'Heads',0,1],[-33.798,151.286,'Manly',0,1],[-33.898,151.234,'Centennial Pk',0],[-33.891,151.274,'Bondi',0,1],[-33.850,151.145,'Parramatta R.',0,1]];
 const DIRN={0:'north',45:'north-east',90:'east',135:'south-east',180:'south',210:'south-south-west',270:'west'};
 function drawLoc(m){const y=YR[m.id],c=COV[m.id];let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>

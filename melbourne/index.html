@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Melbourne in six maps</title>
-<meta name="description" content="Six historical maps and bird’s-eye views of Melbourne, from James Kearney’s 1855 four-sheet gold-rush survey to A. C. Cooke’s 1882 chromolithograph and O. J. Dale’s 1934 Centenary Pictorial Map.">
+<title>Melbourne in seven maps</title>
+<meta name="description" content="Seven historical maps, bird’s-eye views and orbital imagery of Melbourne, from James Kearney’s 1855 four-sheet gold-rush survey to O. J. Dale’s 1934 Centenary Pictorial Map and a 1988 Landsat 5 satellite view.">
 <link rel="canonical" href="https://clax10.github.io/historic_maps/melbourne/">
-<meta property="og:title" content="Melbourne in six maps">
-<meta property="og:description" content="Six historical maps and bird’s-eye views of Melbourne, from James Kearney’s 1855 gold-rush survey to the 1934 Centenary Pictorial Map.">
+<meta property="og:title" content="Melbourne in seven maps">
+<meta property="og:description" content="Seven historical maps, bird’s-eye views and orbital imagery of Melbourne, from James Kearney’s 1855 gold-rush survey to the 1934 Centenary Pictorial Map and 1988 from orbit.">
 <meta property="og:url" content="https://clax10.github.io/historic_maps/melbourne/">
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%23b8134f%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23b8134f%22/%3E%3C/svg%3E">
@@ -88,8 +88,8 @@ h3.sm{font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mute);margin-top:
 <body>
 <header class="band"><div class="wrap">
 <p class="crumb"><a href="../">← All cities</a></p>
-<h1>Melbourne in six maps</h1>
-<p class="lede">From James Kearney’s four-sheet 1855 gold-rush copperplate to Marvellous Melbourne seen from high above the Yarra and Port Phillip, culminating in O. J. Dale’s riotous 1934 Centenary Pictorial Map.</p>
+<h1>Melbourne in seven maps</h1>
+<p class="lede">From James Kearney’s four-sheet 1855 gold-rush copperplate to Marvellous Melbourne seen from high above the Yarra, O. J. Dale’s 1934 Centenary Pictorial Map, and the sprawling metropolis viewed from orbit in 1988.</p>
 </div></header>
 
 <main class="band" style="padding-top:6px"><div class="wrap">
@@ -123,8 +123,8 @@ h3.sm{font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mute);margin-top:
 <section class="band"><div class="wrap">
 <h2 style="font-size:28px;margin-bottom:14px">About these scans</h2>
 <div class="notes">
- <p>All six sheets are unretouched archival scans from State Library Victoria, the UK Hydrographic Office, the Boston Public Library and the David Rumsey Map Collection. The 1855 Kearney map was reassembled cleanly from State Library Victoria’s four linen-mounted sheets.</p>
- <p>Compare the winding river loop west of Queen’s Wharf in 1855 and 1865 with O. J. Dale’s 1934 Centenary map, after John Coode’s straight shipping canal sliced across Fishermans Bend to open Victoria Dock.</p>
+ <p>The six archival sheets (1855–1934) come from State Library Victoria, the UK Hydrographic Office, the Boston Public Library and the David Rumsey Map Collection; the 1855 Kearney map was reassembled cleanly from State Library Victoria’s four linen-mounted sheets, while the 1988 Bicentenary view comes from USGS Landsat 5 imagery.</p>
+ <p>Compare the winding river loop west of Queen’s Wharf in 1855 and 1865 with O. J. Dale’s 1934 Centenary map after Coode Canal opened Victoria Dock, and then with 1988 from orbit — showing Tullamarine Airport and suburbs stretching around Port Phillip Bay.</p>
  <p>Keyboard shortcuts: left and right arrow keys switch maps; Esc exits the enlarged view. Scroll, pinch or double-click zooms smoothly to full archival detail.</p>
 </div>
 </div></section>
@@ -203,6 +203,18 @@ const MAPS=[
   [0.495,0.695,0.265,0.175,'Hobson’s Bay Pleasure Boats','Biplanes, ocean liners and jokey yachtsmen crowding Port Phillip waters off St Kilda Pier and Port Melbourne.'],
   [0.655,0.145,0.190,0.160,'State of Victoria Inset','Decorative inset highlighting Ballarat, Bendigo, Geelong and Murray country towns in bright yellow.'],
   [0.030,0.030,0.940,0.155,'Founders Border & Historic Vignettes','Portraits of Batman, Fawkner, Hoddle and Collins framing early 1840s sketches of Collins Street.']
+ ]},
+{id:'m1988',y:1988,made:'Imaged 14 December 1988',t:'Greater Melbourne from orbit',
+ mk:'Landsat 5 Thematic Mapper (NASA / US Geological Survey) · natural colour, 30 m per pixel',
+ o:'North is at the top.',
+ note:'Captured during Australia’s Bicentenary year on a clear December morning, this 50 km natural-colour orbital view shows how the 1837 Hoddle Grid expanded across the basalt western plains, down the entire sandy eastern arc of Port Phillip to Frankston, and up the wooded green-wedge hills along the Yarra valley.',
+ src:'USGS / NASA Landsat 5 Thematic Mapper scene <code>LT05_L2SP_093086_19881214_02_T1</code> (14 December 1988), via <a href="https://earthexplorer.usgs.gov/">USGS EarthExplorer</a>, public domain.',
+ s:[
+  [0.390,0.380,0.200,0.170,'Hoddle Grid, Port & Coode Canal','Central Melbourne between Albert Park and Royal Park, where Webb Dock and the Victoria Dock shipping basins meet the Yarra mouth.'],
+  [0.280,0.020,0.100,0.120,'Melbourne Airport (Tullamarine)','The crossing north–south and east–west jet runways opened at Tullamarine in 1970 across the basalt plains north-west of Essendon.'],
+  [0.510,0.550,0.260,0.360,'Bayside & Sandbelt Coastline','Suburban sprawl hugging Port Phillip’s eastern curve from St Kilda and Brighton down past Mordialloc to Frankston.'],
+  [0.020,0.730,0.160,0.180,'Altona & Werribee Plains','Salt evaporation ponds and market-garden plains stretching west around Point Cook toward Geelong.'],
+  [0.680,0.120,0.270,0.260,'Heidelberg & Yarra Valley Hills','Forested green-wedge hills and Yarra River meanders curving past Heidelberg, Eltham and Warrandyte on the eastern urban edge.']
  ]}
 ];
 
@@ -283,9 +295,10 @@ const COV={
   m1876:{b:[-37.915,-37.720,144.825,145.145]},
   m1882:{b:[-37.826,-37.795,144.942,144.992],dir:25},
   m1885:{b:[-37.852,-37.805,144.935,144.975],dir:0},
-  m1934:{b:[-37.880,-37.745,144.895,145.030]}
+  m1934:{b:[-37.880,-37.745,144.895,145.030]},
+  m1988:{b:[-38.04,-37.64,144.66,145.24]}
 };
-const YR={m1855:1855,m1865:1865,m1876:1876,m1882:1882,m1885:1885,m1934:1934};
+const YR={m1855:1855,m1865:1865,m1876:1876,m1882:1882,m1885:1885,m1934:1934,m1988:1988};
 const PLACES=[[-37.814,144.963,'CBD',1],[-37.860,144.900,'Williamstown',0,1],[-37.840,144.938,'Port Melb.',0,1],[-37.868,144.980,'St Kilda',0],[-37.796,144.978,'Fitzroy',0],[-37.800,144.900,'Footscray',0,1],[-37.756,145.065,'Heidelberg',0,1]];
 const DIRN={0:'north',25:'north-north-east',90:'east',180:'south',270:'west'};
 function drawLoc(m){const y=YR[m.id],c=COV[m.id];let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>
