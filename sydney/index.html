@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sydney in six maps</title>
+<meta name="description" content="Six historical maps and bird’s-eye views of Sydney, from the 1802 Baudin expedition copperplates to H. E. C. Robinson’s 1922 Aeroplane Map. Zoom into the original scans and follow the numbered details.">
+<link rel="canonical" href="https://clax10.github.io/historic_maps/sydney/">
+<meta property="og:title" content="Sydney in six maps">
+<meta property="og:description" content="Six historical maps and bird’s-eye views of Sydney, from the 1802 Baudin expedition copperplates to H. E. C. Robinson’s 1922 Aeroplane Map.">
+<meta property="og:url" content="https://clax10.github.io/historic_maps/sydney/">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%23b8134f%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23b8134f%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0ec,#111516);--panel:light-dark(#fff,#1a2022);--ink:light-dark(#1a1f1f,#ebece6);--mute:light-dark(#596260,#a2aaa6);
+--line:light-dark(#d6dbd6,#2b3436);--table:light-dark(#d9ddd8,#0b0e0f);--acc:light-dark(#b8134f,#ff5d8f);--accbg:light-dark(#fbe7ee,#3a1724)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+.crumb{margin:0 0 8px;font-size:14px}
+.crumb a{color:var(--mute);text-decoration:none}
+.crumb a:hover{color:var(--acc)}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:800}
+.lede{color:var(--mute);margin:.5em 0 0;max-width:70ch;font-size:17px}
+header.band{padding-bottom:10px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin:0;list-style:none}
+.strip li{flex:none;scroll-snap-align:start}
+.strip button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:150px;cursor:pointer;border-radius:10px;padding:6px;background:var(--panel);border:1px solid var(--line)}
+.strip button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.strip button[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.strip img{width:100%;height:84px;object-fit:cover;border-radius:6px;background:var(--table);display:block}
+.strip b{font-family:Alegreya,Georgia,serif;font-size:19px;margin-top:5px;line-height:1.1}
+.strip span{font-size:13px;color:var(--mute);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.viewer{position:relative;background:var(--table);border-radius:14px;overflow:hidden;height:min(80vh,820px);min-height:400px;border:1px solid var(--line)}
+#osd{position:absolute;inset:0}
+.tools{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.tools button,.navb{font:inherit;font-size:18px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--mute);font-size:15px;z-index:4;pointer-events:none}
+.hs{border:2px solid var(--acc);border-radius:6px;cursor:pointer;transition:box-shadow .2s}
+.hs.on{border-width:3px;box-shadow:0 0 0 3px rgba(255,255,255,.75),0 0 0 9999px rgba(0,0,0,.18)}
+.hs i{position:absolute;left:-2px;top:-2px;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/26px "Alegreya Sans",sans-serif;text-align:center;font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.hide-hs .hs{display:none}
+.bar{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:12px;padding:6px;max-width:760px;margin:0 auto}
+.bar button{font:inherit;font-size:22px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#btxt{font-size:15px;line-height:1.35;max-height:4.1em;overflow:auto}
+#btxt b{display:block;font-size:15px}
+#btxt span{color:var(--mute)}
+.viewer.max{position:fixed;inset:0;z-index:50;border-radius:0;height:100vh;height:100dvh;max-height:none;border:0}
+body.lock{overflow:hidden}
+.loc{margin:0}
+.loc svg{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:1;border-radius:10px;border:1px solid var(--line)}
+.loc figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.loc text{paint-order:stroke;stroke:var(--panel);stroke-width:.5px;stroke-linejoin:round}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:min(80vh,820px);overflow:auto}
+.dates{color:var(--acc);font-weight:700;font-size:15px}
+aside h2{font-size:clamp(26px,2.4vw,32px)}
+.maker{color:var(--mute);font-size:15px;margin:-4px 0 0}
+aside p{margin:0}
+.orient{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+.spots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.spots button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;width:100%;padding:9px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.spots button:hover{background:var(--accbg)}
+.spots button:focus-visible{outline:3px solid var(--acc)}
+.spots button.on{background:var(--accbg);border-color:var(--acc)}
+.spots i{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/26px "Alegreya Sans",sans-serif;text-align:center;font-style:normal}
+.spots b{display:block;font-size:16px}
+.spots span{display:block;font-size:15px;color:var(--mute);line-height:1.4}
+h3.sm{font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mute);margin-top:4px}
+.src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.src a{color:var(--ink)}
+.notes{columns:2 320px;column-gap:40px;color:var(--mute);font-size:15px}
+.notes p{margin:0 0 12px;break-inside:avoid}
+.notes a{color:var(--ink)}
+.viewer:fullscreen{border-radius:0;height:100vh}
+@media(max-width:1000px){.stage{grid-template-columns:minmax(0,1fr)}aside{max-height:none}aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);column-gap:18px}aside>*{grid-column:1}aside .loc{grid-column:2;grid-row:1/span 5}}
+@media(max-width:640px){aside{display:flex}}
+@media(max-width:600px){.viewer{height:64vh;min-height:340px}.strip button{width:120px}.strip img{height:70px}.viewer{height:70svh}.tools #zin,.tools #zout{display:none}.tools button{width:40px;height:40px}#btxt{font-size:14px}.loc svg{max-width:none}}
+@media(prefers-reduced-motion:reduce){.hs{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="crumb"><a href="../">← All cities</a></p>
+<h1>Sydney in six maps</h1>
+<p class="lede">From a French scientific expedition’s 1802 copperplates of a sandstone cove settlement to Fullwood’s crowded Victorian panorama and H. E. C. Robinson’s 1922 Aeroplane Map before the Harbour Bridge was built.</p>
+</div></header>
+
+<main class="band" style="padding-top:6px"><div class="wrap">
+<ol class="strip" id="strip" aria-label="Maps by date"></ol>
+<div class="stage">
+ <div class="viewer" id="viewer">
+  <div id="osd" role="img" aria-label="Zoomable historical map"></div>
+  <div class="load" id="load">Loading map…</div>
+  <div class="tools">
+   <button id="zin" aria-label="Zoom in" title="Zoom in">+</button>
+   <button id="zout" aria-label="Zoom out" title="Zoom out">−</button>
+   <button id="home" aria-label="Show whole map" title="Whole map">⤢</button>
+   <button id="fs" aria-label="Enlarge viewer" title="Enlarge">⛶</button>
+   <button id="hsbtn" aria-label="Hide markers" aria-pressed="true" title="Markers">◎</button>
+  </div>
+  <div class="bar"><button id="sprev" aria-label="Previous detail">‹</button><div id="btxt" aria-live="polite"></div><button id="snext" aria-label="Next detail">›</button></div>
+ </div>
+ <aside id="info" aria-live="polite">
+  <div><div class="dates" id="dates"></div><h2 id="title"></h2></div>
+  <p class="maker" id="maker"></p>
+  <p id="desc"></p>
+  <p class="orient" id="orient"></p>
+  <figure class="loc"><svg id="loc" viewBox="-14 -14 28 28" role="img" aria-label="Where this map sits in Sydney"></svg><figcaption id="loccap"></figcaption></figure>
+  <h3 class="sm">Look closer</h3>
+  <ol class="spots" id="spots"></ol>
+  <p class="src" id="src"></p>
+ </aside>
+</div>
+</div></main>
+
+<section class="band"><div class="wrap">
+<h2 style="font-size:28px;margin-bottom:14px">About these scans</h2>
+<div class="notes">
+ <p>All six sheets are unretouched high-resolution archival scans from the David Rumsey Map Collection, the City of Sydney Archives, the UK Hydrographic Office, and the Library of Congress. Every seam, marginalia note and fold appears exactly as preserved.</p>
+ <p>Two early surveys — Lesueur &amp; Ronsard’s 1802 French plan and Francis Webb Sheilds’s 1845 City Surveyor map — orient Sydney with west toward the top and north to the right so the coves of Circular Quay, Farm Cove and Woolloomooloo read horizontally down the page.</p>
+ <p>Keyboard shortcuts: left and right arrow keys switch maps; Esc exits the enlarged view. Scroll, pinch or double-click zooms smoothly through the multi-resolution tile pyramid.</p>
+</div>
+</div></section>
+
+<script src="openseadragon.min.js"></script>
+<script>
+const MAPS=[
+{id:'m1802',y:1802,made:'1802 (published c. 1811)',t:'Plan de la Ville de Sydney',
+ mk:'Charles-Alexandre Lesueur & François-Michel Ronsard (Baudin expedition)',
+ d:'Surveyed between September and November 1802 when Nicolas Baudin’s French corvettes anchored in Port Jackson. Fourteen years after the First Fleet, High Street (George Street) traces the Tank Stream past gardens, military barracks, windmills and brickfields.',
+ o:'West is toward the top (Cockle Bay at top, Brickfield Creek at left); the compass needle at lower right points magnetic north to the right.',
+ src:'<a href="https://www.davidrumsey.com/">David Rumsey Map Collection</a> via Internet Archive (14352039)',
+ s:[
+  [0.630,0.440,0.105,0.085,'Sydney Cove & Tank Stream','The sheltered landing cove where the freshwater Tank Stream (3) flows beneath footbridges past Government Wharf.'],
+  [0.660,0.365,0.075,0.085,'Windmill Ridge & Signal Battery','Battery (2) and grain windmills (21) crowned the sandstone bluff above Dawes Point and Cockle Bay.'],
+  [0.575,0.515,0.145,0.095,'Government House & Farm Cove','Terraced vice-regal gardens (29) facing Sydney Cove and the horseshoe bend of Farm Cove.'],
+  [0.385,0.425,0.160,0.105,'Parramatta Road & Barracks','Straight tracks of High Street beside military barracks (16), parade ground (11) and vegetable plots.'],
+  [0.250,0.275,0.175,0.140,'Cockle Bay & Brickfields','Cultivated clearings and Palmer’s brickworks draining toward the tidal flats of upper Cockle Bay (Darling Harbour).'],
+  [0.245,0.725,0.510,0.115,'Keyed Legend (1–38)','Thirty-eight engraved landmarks naming the convict hospital (4), gallows (35), bakeries and shipyards.']
+ ]},
+{id:'m1802v',y:1802,made:'c. 1807 (drawn 1802)',t:'Vue d’une Partie de la Ville de Sydney',
+ mk:'Charles-Alexandre Lesueur (del.), Milbert (dir.), Pillement & Née (sculp.)',
+ d:'Harbour-level copperplate view engraved in Paris for the Baudin expedition atlas. Viewed from across the entrance of Sydney Cove, it shows Aboriginal Australians in bark canoes, anchored brigs, stone quays and scattered red-tiled cottages climbing the ridge.',
+ o:'View looking south-south-west into Sydney Cove, with the Rocks seawall on the right and the channel toward Port Jackson Heads on the left.',
+ src:'Baudin expedition atlas via <a href="https://commons.wikimedia.org/wiki/File:Nouvelle-Hollande_-_Nelle._Galles_du_Sud._Vue_d%27une_Partie_de_la_Ville_de_Sydney_capitale_des_Colonies_Anglaises_aux_Terres_(IA_dr_nouvelle-hollande-nelle-galles-du-sud-vue-dune-partie-de-la-ville-de-s-14352075).jpg">Wikimedia Commons</a>',
+ s:[
+  [0.555,0.560,0.195,0.130,'Stone Seawall & The Rocks','Masonry landing quay, storehouse and terraced cottages climbing the steep sandstone western bank.'],
+  [0.355,0.545,0.175,0.125,'Bennelong Point & Anchorage','Three-masted frigate riding at anchor off the cleared grassy slope of Government Domain.'],
+  [0.310,0.625,0.240,0.085,'Bark Canoes on the Cove','Local Eora paddlers guiding lightweight bark canoes with small glowing fires aboard.'],
+  [0.250,0.530,0.120,0.115,'Channel Toward the Heads','Outbound brig tacking east along the main Port Jackson fairway in the left distance.'],
+  [0.350,0.745,0.300,0.095,'French Expedition Inscription','Engraved plate XXXVII printed by Langlois in Paris from Lesueur’s field drawings.']
+ ]},
+{id:'m1845',y:1845,made:'1845',t:'Map of the City of Sydney',
+ mk:'Francis Webb Sheilds (City Surveyor)',
+ d:'Finely hand-tinted City of Sydney Archives survey distinguishing masonry buildings in crimson from timber dwellings in yellow-ochre just three years after municipal incorporation. Every street, wharf, creek and ward boundary stands out in archival ink.',
+ o:'West is at the top (Darling Harbour at top, Surry Hills at left); the diamond compass at upper right points north to the right.',
+ src:'City of Sydney Archives (A-00547217) via <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_City_of_Sydney_by_Francis_Webb_Sheilds,_updated_to_1845_(City_of_Sydney_Archives_unique_ID_A-00547217).png">Wikimedia Commons</a>',
+ s:[
+  [0.735,0.305,0.175,0.200,'The Rocks, Dawes Point & Sydney Cove','Dense crimson stone cottages crowding Millers Point, Fort Phillip ridge and Circular Quay before reclamation.'],
+  [0.555,0.560,0.310,0.185,'Botanic Gardens & Woolloomooloo','Farm Cove, Mrs Macquarie’s Point and Woolloomooloo Bay flanked by early gentleman estates.'],
+  [0.425,0.455,0.230,0.080,'Hyde Park & Macquarie Street','The open racecourse-turned-park bordered by Pitt, Castlereagh, Elizabeth and Macquarie streets.'],
+  [0.425,0.055,0.265,0.265,'Darling Harbour & Pyrmont','Timber wharves jutting into Darling Harbour across from lightly settled Pyrmont and Blackwattle Bay.'],
+  [0.180,0.720,0.205,0.130,'Surry Hills & Strawberry Hills','Scattered red-brick terraces rising southward across the sandhills toward Sydney Common.'],
+  [0.770,0.095,0.105,0.105,'West-Up Compass Rose','Hand-drawn compass pointing magnetic north to the right edge of the survey.']
+ ]},
+{id:'m1888',y:1888,made:'1888',t:'Bird’s Eye View of Sydney',
+ mk:'Albert Henry Fullwood & John Swain (sculp.)',
+ d:'Centenary isometric lithograph lifting the viewer above Darling Harbour and Town Hall to gaze north-east over the entire Victorian metropolis. Steam plumes drift across sandstone towers, ferry piers, Botanic Gardens canopies and sail-filled coves.',
+ o:'View looking north-east from above Town Hall and St Andrew’s Cathedral across the GPO and Farm Cove toward Potts Point and Sydney Heads.',
+ src:'<a href="https://commons.wikimedia.org/wiki/File:Bird%27s_Eye_View_of_Sydney,_1888.jpg">Wikimedia Commons</a>',
+ s:[
+  [0.500,0.375,0.235,0.370,'Town Hall & St Andrew’s Cathedral','Freshly completed Centennial Hall clocktower beside the twin Gothic spires of St Andrew’s on George Street.'],
+  [0.340,0.235,0.115,0.155,'General Post Office Tower','The sandstone clocktower of the GPO punching above crowded commercial blocks in the city core.'],
+  [0.425,0.155,0.315,0.165,'Royal Botanic Gardens & Farm Cove','Crescent trees of the Domain sweeping around Mrs Macquarie’s Point and naval ships off Garden Island.'],
+  [0.045,0.565,0.355,0.370,'Darling Harbour Tall Ships','Square-rigged windjammers and coastal steamers packed along timber finger jetties at lower left.'],
+  [0.765,0.095,0.200,0.215,'Potts Point & Eastern Ridge','Hillsides of Darlinghurst and Potts Point running past Double Bay toward the distant Pacific horizon.']
+ ]},
+{id:'m1890',y:1890,made:'1890',t:'Port Jackson (Admiralty Chart No. 1069)',
+ mk:'UK Hydrographic Office (surveyed by Pullen & Gowlland)',
+ d:'Monumental Admiralty harbour chart spanning the drowned river valley from Balmain and Neutral Bay to the rugged sandstone portal of Sydney Heads. Soundings, coastal contours, ferry routes and late-Victorian suburban street grids appear side by side.',
+ o:'North is at the top; an inset chart of the upper Parramatta River sits along the upper-left margin.',
+ src:'UK Hydrographic Office via <a href="https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_1069_Port_Jackson,_Published_1890.jpg">Wikimedia Commons</a>',
+ s:[
+  [0.355,0.625,0.130,0.210,'CBD, Circular Quay & Hyde Park','Dense orthogonal city core anchored between Darling Harbour, Circular Quay and Woolloomooloo.'],
+  [0.735,0.245,0.140,0.480,'North Head & South Head Portal','Sheer sandstone cliffs flanking the deep entrance channel to Port Jackson and the Pacific swell.'],
+  [0.390,0.335,0.280,0.230,'Lower North Shore & Middle Head','Steeply hachured promontories separating Lavender Bay, Neutral Bay, Cremorne and Mosman.'],
+  [0.135,0.525,0.205,0.220,'Balmain, Goat Island & Glebe','Working-class peninsula dockyards around Mort’s Dock, Goat Island magazine and Blackwattle Bay.'],
+  [0.305,0.030,0.275,0.195,'Upper Parramatta River Inset','Soundings tracing the shallow mangrove flats west toward Ryde and Parramatta.']
+ ]},
+{id:'m1922',y:1922,made:'c. 1922',t:'Robinson’s Aeroplane Map of Sydney',
+ mk:'H. E. C. Robinson Ltd., Sydney',
+ d:'Isometric pictorial masterpiece drawn on the eve of the Sydney Harbour Bridge. Every city block from Kirribilli down to Redfern appears in three-dimensional elevation, complete with trams, ferries, cranes, warehouses and coastal liners.',
+ o:'North is at the top (North Sydney across Port Jackson at top, Redfern at bottom).',
+ src:'<a href="https://commons.wikimedia.org/wiki/File:Robinson%27s_aeroplane_map_of_Sydney._LOC_00552210.jpg">Library of Congress via Wikimedia Commons</a>',
+ s:[
+  [0.470,0.145,0.195,0.215,'Harbour Before the Bridge','Vehicular punts and steam ferries crossing between Dawes Point, Circular Quay and Milsons Point before 1932.'],
+  [0.425,0.450,0.185,0.200,'Isometric CBD & Hyde Park','Department stores, sandstone banks, QVB domes and Town Hall drawn in crisp perspective along George and Pitt streets.'],
+  [0.605,0.255,0.235,0.230,'Woolloomooloo Finger Wharf & Domain','Garden Island naval dockyard and the sprawling timber Finger Wharf beside the Botanic Gardens.'],
+  [0.165,0.365,0.220,0.265,'Pyrmont Bridge & Darling Harbour','The swinging Pyrmont Bridge linking Pyrmont’s wool stores and goods yards across busy coal jetties.'],
+  [0.490,0.725,0.210,0.160,'Central Station & Surry Hills','Steam locomotives fanning south from Central Station’s vaulted concourse through Redfern.'],
+  [0.065,0.065,0.250,0.175,'Aviation Cartouche','Early biplane hovering above the ornate banner proclaiming an “Aeroplane Map of Sydney”.']
+ ]}
+];
+
+const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const strip=$('strip');
+strip.innerHTML=MAPS.map((m,i)=>`<li><button data-i="${i}" aria-current="${i===0}"><img src="z/t_${m.id}.jpg" alt="${m.t} (${m.y})" width="377" height="300"><b>${m.y}</b><span>${m.t}</span></button></li>`).join('');
+
+let cur=0,activeSpot=-1,viewer=null,size=null;
+if(window.OpenSeadragon){
+ viewer=OpenSeadragon({element:$('osd'),prefixUrl:'',showNavigationControl:false,showNavigator:innerWidth>600,navigatorPosition:'TOP_LEFT',navigatorSizeRatio:.16,
+  maxZoomPixelRatio:2.5,visibilityRatio:.6,animationTime:reduce?0:1.1,springStiffness:reduce?100:7,crossOriginPolicy:false,
+  gestureSettingsMouse:{clickToZoom:false,dblClickToZoom:true},gestureSettingsTouch:{pinchToZoom:true,dblClickToZoom:true},imageLoaderLimit:6});
+ viewer.addHandler('open',()=>{size=viewer.world.getItemAt(0).getContentSize();$('load').style.display='none';renderSpots();if(activeSpot>=0)focusSpot(activeSpot,true)});
+ viewer.addHandler('open-failed',()=>{$('load').textContent='Tiles could not be loaded.'});
+ viewer.addHandler('tile-load-failed',()=>{$('load').style.display='';$('load').textContent='Some tiles failed to load — reload to retry.'});
+ viewer.addHandler('canvas-key',e=>{if(e.originalEvent.key==='ArrowRight'){show(cur+1);e.preventDefault=true}if(e.originalEvent.key==='ArrowLeft'){show(cur-1);e.preventDefault=true}});
+}else{$('load').textContent='Zoom viewer unavailable right now — reload to try again.'}
+
+function rectFor(s,pad=0){const k=size.y/size.x;const[x,y,w,h]=s;return new OpenSeadragon.Rect(x-w*pad,(y-h*pad)*k,w*(1+2*pad),h*(1+2*pad)*k)}
+function renderSpots(){
+ if(!viewer||!size)return;viewer.clearOverlays();const m=MAPS[cur];
+ m.s.forEach((s,i)=>{const el=document.createElement('div');el.className='hs'+(i===activeSpot?' on':'');el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  el.setAttribute('aria-label',`${i+1}. ${s[4]}`);el.title=s[4];el.dataset.i=i;el.innerHTML=`<i>${i+1}</i>`;
+  viewer.addOverlay({element:el,location:rectFor(s)});
+  new OpenSeadragon.MouseTracker({element:el,clickHandler:()=>focusSpot(i)});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focusSpot(i)}})});
+}
+function focusSpot(i,instant){
+ const m=MAPS[cur];if(i<0||i>=m.s.length)return;activeSpot=i;
+ const s=m.s[i];
+ if(viewer&&size)viewer.viewport.fitBoundsWithConstraints(rectFor(s,.35),instant||reduce);
+ document.querySelectorAll('.hs').forEach((e,k)=>e.classList.toggle('on',k===i));
+ document.querySelectorAll('.spots button').forEach((e,k)=>e.classList.toggle('on',k===i));
+ const b=document.querySelectorAll('.spots button')[i];if(b)b.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+ updateBar();
+}
+function show(i,push=true){
+ cur=(i+MAPS.length)%MAPS.length;activeSpot=-1;size=null;const m=MAPS[cur];
+ $('dates').textContent=String(m.y)===String(m.made)?m.made:`Shows ${m.y} · ${m.made}`;
+ $('title').textContent=m.t;$('maker').textContent=m.mk;$('desc').textContent=m.d;$('orient').textContent=m.o;$('src').innerHTML='Source: '+m.src;
+ $('spots').innerHTML=m.s.map((s,k)=>`<li><button data-i="${k}"><i>${k+1}</i><div><b>${s[4]}</b><span>${s[5]}</span></div></button></li>`).join('');
+ strip.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+ const sb=strip.querySelector(`button[data-i="${i}"]`);sb.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduce?'auto':'smooth'});
+ updateBar();drawLoc(m);
+ if(viewer){$('load').style.display='';$('load').textContent='Loading map…';viewer.open(`z/${m.id}.dzi`)}
+ if(push&&location.hash!=='#'+m.id)history.replaceState(null,'','#'+m.id);
+}
+strip.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('spots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=$('viewer').getBoundingClientRect();
+ if(r.top<0||r.bottom>innerHeight)$('viewer').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});focusSpot(+b.dataset.i)});
+function updateBar(){const S=MAPS[cur].s,n=S.length;
+ $('btxt').innerHTML=activeSpot<0?`<b>${n} details to explore</b><span>Tap › to start, or tap a numbered box.</span>`:`<b>${activeSpot+1}/${n} · ${S[activeSpot][4]}</b><span>${S[activeSpot][5]}</span>`;$('btxt').scrollTop=0}
+$('sprev').addEventListener('click',()=>{const n=MAPS[cur].s.length;focusSpot(activeSpot<=0?n-1:activeSpot-1)});
+$('snext').addEventListener('click',()=>{const n=MAPS[cur].s.length;focusSpot((activeSpot+1)%n)});
+$('zin').addEventListener('click',()=>viewer&&viewer.viewport.zoomBy(1.6));
+$('zout').addEventListener('click',()=>viewer&&viewer.viewport.zoomBy(1/1.6));
+$('home').addEventListener('click',()=>{activeSpot=-1;document.querySelectorAll('.hs.on,.spots .on').forEach(e=>e.classList.remove('on'));updateBar();viewer&&viewer.viewport.goHome()});
+function setMax(on){$('viewer').classList.toggle('max',on);document.body.classList.toggle('lock',on);$('fs').setAttribute('aria-label',on?'Exit enlarged view':'Enlarge viewer');$('fs').textContent=on?'✕':'⛶'}
+$('fs').addEventListener('click',()=>setMax(!$('viewer').classList.contains('max')));
+$('hsbtn').addEventListener('click',()=>{const on=$('hsbtn').getAttribute('aria-pressed')!=='true';$('hsbtn').setAttribute('aria-pressed',on);$('hsbtn').setAttribute('aria-label',on?'Hide markers':'Show markers');$('hsbtn').style.opacity=on?1:.5;$('viewer').classList.toggle('hide-hs',!on)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('viewer').classList.contains('max'))setMax(false);if(e.target.closest('input,#osd,.viewer'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+
+const LAT0=-33.8688,LON0=151.2093,KX=111.32*Math.cos(LAT0*Math.PI/180),KY=110.57;
+const P=([la,lo])=>[(lo-LON0)*KX,(LAT0-la)*KY];
+const f=v=>v.toFixed(2);
+function poly(p){let d=`M${f(p[0][0])},${f(p[0][1])}`;for(let i=1;i<p.length;i++)d+=`L${f(p[i][0])},${f(p[i][1])}`;return d+'Z'}
+function river(p){let d=`M${f(p[0][0])},${f(p[0][1])}`;for(let i=1;i<p.length;i++)d+=`L${f(p[i][0])},${f(p[i][1])}`;return d}
+const HARBOUR=poly([[-33.810,151.300],[-33.760,151.310],[-33.760,151.400],[-34.030,151.400],[-34.030,151.250],[-33.995,151.250],[-33.990,151.140],[-33.960,151.140],[-33.955,151.215],[-33.990,151.235],[-33.980,151.255],[-33.940,151.260],[-33.890,151.280],[-33.835,151.281],[-33.845,151.268],[-33.872,151.242],[-33.866,151.224],[-33.870,151.218],[-33.858,151.215],[-33.863,151.210],[-33.854,151.206],[-33.872,151.198],[-33.880,151.186],[-33.862,151.182],[-33.854,151.160],[-33.850,151.125],[-33.840,151.075],[-33.822,151.050],[-33.816,151.080],[-33.825,151.130],[-33.814,151.160],[-33.835,151.175],[-33.848,151.198],[-33.843,151.216],[-33.830,151.228],[-33.816,151.218],[-33.788,151.220],[-33.782,151.248],[-33.812,151.250],[-33.828,151.270],[-33.800,151.286],[-33.816,151.298]].map(P));
+const PARKS=[
+  [[-33.860,151.214],[-33.862,151.222],[-33.876,151.219],[-33.875,151.210]],
+  [[-33.892,151.226],[-33.893,151.242],[-33.906,151.242],[-33.904,151.227]]
+];
+const COV={
+  m1802:{b:[-33.882,-33.854,151.195,151.224]},
+  m1802v:{b:[-33.868,-33.850,151.198,151.222],dir:210},
+  m1845:{b:[-33.892,-33.853,151.185,151.229]},
+  m1888:{b:[-33.882,-33.848,151.196,151.236],dir:45},
+  m1890:{b:[-33.902,-33.812,151.162,151.300]},
+  m1922:{b:[-33.896,-33.840,151.182,151.230]}
+};
+const YR={m1802:1802,m1802v:1802,m1845:1845,m1888:1888,m1890:1890,m1922:1922};
+const PLACES=[[-33.861,151.211,'Sydney Cove',1,1],[-33.838,151.206,'North Sydney',0,1],[-33.822,151.286,'Heads',0,1],[-33.798,151.286,'Manly',0,1],[-33.898,151.234,'Centennial Pk',0],[-33.891,151.274,'Bondi',0,1],[-33.850,151.145,'Parramatta R.',0,1]];
+const DIRN={0:'north',45:'north-east',90:'east',135:'south-east',180:'south',210:'south-south-west',270:'west'};
+function drawLoc(m){const y=YR[m.id],c=COV[m.id];let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>
+  <rect x="-14" y="-14" width="28" height="28" fill="light-dark(#e6e4d8,#23292a)"/>`;
+  for(const pk of PARKS)h+=`<path d="${poly(pk.map(P))}" fill="light-dark(#c7d8bb,#24382c)"/>`;
+  h+=`<path d="${HARBOUR}" fill="light-dark(#8ec7bd,#2f7f76)"/>`;
+  for(const[la,lo,n,main,lf]of PLACES){const[x,z]=P([la,lo]);h+=`<circle cx="${x}" cy="${z}" r="${main?.38:.28}" fill="var(--ink)"/><text x="${lf?x-.5:x+.5}" y="${z+.35}" text-anchor="${lf?'end':'start'}" font-size="${main?1.1:.92}" fill="var(--ink)" ${main?'font-weight="700"':''}>${n}</text>`}
+  const[x0,z0]=P([c.b[1],c.b[2]]),[x1,z1]=P([c.b[0],c.b[3]]),cx=(x0+x1)/2,cz=(z0+z1)/2,r=Math.hypot(x1-x0,z1-z0)/2;
+  h+=`<rect x="${x0}" y="${z0}" width="${x1-x0}" height="${z1-z0}" fill="color-mix(in srgb,var(--acc) 18%,transparent)" stroke="var(--acc)" stroke-width=".35" rx=".2"/>`;
+  if(r<2.5)h+=`<circle cx="${cx}" cy="${cz}" r="${r+.9}" fill="none" stroke="var(--acc)" stroke-width=".18" opacity=".6"/>`;
+  if(c.dir!=null){const b=c.dir*Math.PI/180,vx=Math.sin(b),vz=-Math.cos(b),s0=r+4.5,s1=r+.9;
+    h+=`<line x1="${cx-vx*s0}" y1="${cz-vz*s0}" x2="${cx-vx*s1}" y2="${cz-vz*s1}" stroke="var(--acc)" stroke-width=".38" marker-end="url(#ah)"/><text x="${cx-vx*(s0+.6)}" y="${cz-vz*(s0+.6)+(vz>0?-0.4:1.1)}" font-size="1.0" fill="var(--acc)" font-weight="700" text-anchor="middle">Looking ${DIRN[c.dir]}</text>`}
+  h+=`<g font-size=".95" fill="var(--mute)"><text x="-13.2" y="-12.5">N ↑</text><line x1="7.5" y1="12.5" x2="12.5" y2="12.5" stroke="var(--mute)" stroke-width=".22"/><text x="10" y="11.9" text-anchor="middle">5 km</text></g>`;
+  $('loc').innerHTML=h;
+  $('loccap').textContent=`Pink box: roughly the area this map shows (${y}) across Port Jackson.`;
+}
+const fromHash=()=>{const k=MAPS.findIndex(m=>'#'+m.id===location.hash);return k<0?0:k};
+addEventListener('hashchange',()=>show(fromHash(),false));
+show(fromHash(),false);
+</script>
+</body>
+</html>
