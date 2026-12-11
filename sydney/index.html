@@ -89,7 +89,7 @@ h3.sm{font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mute);margin-top:
 <header class="band"><div class="wrap">
 <p class="crumb"><a href="../">← All cities</a></p>
 <h1>Sydney in seven maps</h1>
-<p class="lede">From a French scientific expedition’s 1802 copperplates of a sandstone cove settlement to Fullwood’s crowded Victorian panorama, Robinson’s 1922 Aeroplane Map, and the Harbour Basin from orbit in 1996.</p>
+<p class="lede">From a French scientific expedition’s 1802 copperplates of a sandstone cove settlement to M. S. Hill’s 1888 Centenary chromolithograph, Robinson’s 1922 Aeroplane Map, and the Harbour Basin from orbit in 1996.</p>
 </div></header>
 
 <main class="band" style="padding-top:6px"><div class="wrap">
@@ -123,7 +123,7 @@ h3.sm{font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mute);margin-top:
 <section class="band"><div class="wrap">
 <h2 style="font-size:28px;margin-bottom:14px">About these scans</h2>
 <div class="notes">
- <p>The six historical plates (1802–1922) are unretouched archival scans from the David Rumsey Map Collection, the City of Sydney Archives, the UK Hydrographic Office, and the Library of Congress; the 1996 view is stitched from two cloud-free US Geological Survey Landsat 5 satellite passes from 8 December 1996.</p>
+ <p>The six historical plates (1802–1922) are unretouched archival scans from the David Rumsey Map Collection, the City of Sydney Archives, the State Library of New South Wales, the UK Hydrographic Office, and the Library of Congress; the 1996 view is stitched from two cloud-free US Geological Survey Landsat 5 satellite passes from 8 December 1996.</p>
  <p>Two early surveys — Lesueur &amp; Ronsard’s 1802 French plan and Francis Webb Sheilds’s 1845 City Surveyor map — orient Sydney with west toward the top and north to the right so the coves of Circular Quay, Farm Cove and Woolloomooloo read horizontally down the page.</p>
  <p>Keyboard shortcuts: left and right arrow keys switch maps; Esc exits the enlarged view. Scroll, pinch or double-click zooms smoothly through the multi-resolution tile pyramid.</p>
 </div>
@@ -170,17 +170,18 @@ const MAPS=[
   [0.180,0.720,0.205,0.130,'Surry Hills & Strawberry Hills','Scattered red-brick terraces rising southward across the sandhills toward Sydney Common.'],
   [0.770,0.095,0.105,0.105,'West-Up Compass Rose','Hand-drawn compass pointing magnetic north to the right edge of the survey.']
  ]},
-{id:'m1888',y:1888,made:'1888',t:'Bird’s Eye View of Sydney',
- mk:'Albert Henry Fullwood & John Swain (sculp.)',
- d:'Centenary isometric lithograph lifting the viewer above Darling Harbour and Town Hall to gaze north-east over the entire Victorian metropolis. Steam plumes drift across sandstone towers, ferry piers, Botanic Gardens canopies and sail-filled coves.',
- o:'View looking north-east from above Town Hall and St Andrew’s Cathedral across the GPO and Farm Cove toward Potts Point and Sydney Heads.',
- src:'<a href="https://commons.wikimedia.org/wiki/File:Bird%27s_Eye_View_of_Sydney,_1888.jpg">Wikimedia Commons</a>',
+{id:'m1888',y:1888,made:'September 1888',t:'The City of Sydney (Bird’s-Eye View)',
+ mk:'M. S. Hill · chromolithograph, Sydney',
+ d:'Vibrant Centenary chromolithograph floating above Sydney Harbour and looking south straight into Circular Quay. Fort Macquarie still guards Bennelong Point (the future Opera House site), tall-ship masts crowd Millers Point and Darling Harbour, and Hyde Park slices south toward Botany Bay on the distant horizon.',
+ o:'View looking south from above Port Jackson across Circular Quay, Farm Cove and The Rocks toward Hyde Park, Pyrmont and distant Botany Bay.',
+ src:'State Library of New South Wales (Z/M3 811.17S/1888/1A) via <a href="https://commons.wikimedia.org/wiki/File:Sydney_1888.jpg">Wikimedia Commons</a>, public domain.',
  s:[
-  [0.500,0.375,0.235,0.370,'Town Hall & St Andrew’s Cathedral','Freshly completed Centennial Hall clocktower beside the twin Gothic spires of St Andrew’s on George Street.'],
-  [0.340,0.235,0.115,0.155,'General Post Office Tower','The sandstone clocktower of the GPO punching above crowded commercial blocks in the city core.'],
-  [0.425,0.155,0.315,0.165,'Royal Botanic Gardens & Farm Cove','Crescent trees of the Domain sweeping around Mrs Macquarie’s Point and naval ships off Garden Island.'],
-  [0.045,0.565,0.355,0.370,'Darling Harbour Tall Ships','Square-rigged windjammers and coastal steamers packed along timber finger jetties at lower left.'],
-  [0.765,0.095,0.200,0.215,'Potts Point & Eastern Ridge','Hillsides of Darlinghurst and Potts Point running past Double Bay toward the distant Pacific horizon.']
+  [0.310,0.580,0.340,0.290,'Circular Quay & Sydney Cove','Steam ferries and mail liners crowding Sydney Cove’s stone wharves between East Circular Quay and the red-brick wool stores of West Circular Quay.'],
+  [0.100,0.470,0.260,0.400,'Farm Cove, Fort Macquarie & Botanic Gardens','Castellated Fort Macquarie on Bennelong Point (future site of the Sydney Opera House) beside Government House and the semicircular paths of the Royal Botanic Gardens.'],
+  [0.640,0.490,0.340,0.420,'Dawes Point, The Rocks & Millers Point','Dawes Point battery (future southern pylon of the Harbour Bridge), Observatory Hill, and Millers Point finger wharves bristling with tall-ship masts.'],
+  [0.270,0.280,0.280,0.280,'Victorian CBD, GPO & Town Hall','The sandstone clocktower of the General Post Office, green Wynyard Park, and George Street’s booming Centenary business blocks stretching south past Town Hall.'],
+  [0.440,0.160,0.480,0.240,'Darling Harbour, Pyrmont & Glebe Island','The timber Pyrmont Bridge spanning busy Darling Harbour wharves toward Pyrmont’s smoking refinery chimneys, Blackwattle Bay and Glebe Island Bridge.'],
+  [0.140,0.190,0.170,0.270,'The Domain, St Mary’s & Hyde Park','Tree-lined avenues of Hyde Park and St Mary’s Cathedral running south past Surry Hills toward Redfern railway station and distant Botany Bay.']
  ]},
 {id:'m1890',y:1890,made:'1890',t:'Port Jackson (Admiralty Chart No. 1069)',
  mk:'UK Hydrographic Office (surveyed by Pullen & Gowlland)',
@@ -295,7 +296,7 @@ const COV={
   m1802:{b:[-33.882,-33.854,151.195,151.224]},
   m1802v:{b:[-33.868,-33.850,151.198,151.222],dir:210},
   m1845:{b:[-33.892,-33.853,151.185,151.229]},
-  m1888:{b:[-33.882,-33.848,151.196,151.236],dir:45},
+  m1888:{b:[-33.890,-33.854,151.182,151.226],dir:180},
   m1890:{b:[-33.902,-33.812,151.162,151.300]},
   m1922:{b:[-33.896,-33.840,151.182,151.230]},
   m1996:{b:[-34.08,-33.64,150.84,151.34]}
