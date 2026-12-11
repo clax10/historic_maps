@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'hm-shell-v1';
+const SHELL_CACHE = 'hm-shell-v2';
 const MAPS_CACHE = 'hm-maps-v1';
 const FONTS_CACHE = 'hm-fonts-v1';
 const MAX_TILE_ENTRIES = 250;
