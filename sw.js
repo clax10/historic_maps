@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'hm-shell-v2';
+const SHELL_CACHE = 'hm-shell-v3';
 const MAPS_CACHE = 'hm-maps-v1';
 const FONTS_CACHE = 'hm-fonts-v1';
 const MAX_TILE_ENTRIES = 250;
@@ -26,7 +26,7 @@ const SHELL_PATHS = [
   './london/z/t_m1572.jpg',
   './sydney/z/t_m1888.jpg',
   './melbourne/z/t_m1882.jpg',
-  './brisbane/z/t_m1938.jpg',
+  './brisbane/z/t_m1872.jpg',
   './canberra/z/t_m1912.jpg'
 ];
 
